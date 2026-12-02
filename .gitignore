@@ -1,0 +1,56 @@
+# ===================================
+# CONFIGURAÇÕES E ARQUIVOS PRIVADOS
+# ===================================
+
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# ===================================
+# DEPENDÊNCIAS
+# ===================================
+
+node_modules/
+
+# ===================================
+# ARQUIVOS TEMPORÁRIOS
+# ===================================
+
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ===================================
+# SISTEMA OPERACIONAL
+# ===================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===================================
+# EDITORES E IDEs
+# ===================================
+
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ===================================
+# BUILD E TESTES
+# ===================================
+
+dist/
+build/
+coverage/
+
+# ===================================
+# ARQUIVOS TEMPORÁRIOS
+# ===================================
+
+*.tmp
+*.bak
+*.swp
