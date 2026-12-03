@@ -1,0 +1,54 @@
+/* ===== RESPONSIVIDADE (CELULAR E TABLET) ===== */
+
+@media (max-width: 900px) {
+  .indicadores {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .banner h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .topo-flex {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .usuario {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .banner {
+    padding: 40px 0;
+    text-align: center;
+  }
+
+  .banner .container {
+    flex-direction: column;
+  }
+
+  .linha-decorativa {
+    margin: 0 auto;
+  }
+
+  .banner-imagem i {
+    display: none; /* Esconde o desenho grande no celular para não atrapalhar */
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+    margin-top: -20px;
+  }
+
+  .menu-grade {
+    grid-template-columns: 1fr;
+  }
+
+  .bloco-menu {
+    padding: 15px;
+  }
+}

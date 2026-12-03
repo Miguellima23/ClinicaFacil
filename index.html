@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Fácil - Painel Principal</title>
+  
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/responsivo.css" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO SUPERIOR -->
+  <header class="topo">
+    <div class="container topo-flex">
+      <!-- Logo Criada em CSS -->
+      <div class="logo">
+        <div class="logo-icone">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="logo-texto">
+          <strong>Clínica Fácil</strong>
+          <span>Saúde e Bem-estar</span>
+        </div>
+      </div>
+
+      <!-- Usuário Logado -->
+      <div class="usuario">
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div>
+            <strong>Olá, Usuário</strong>
+            <span>Administrador</span>
+          </div>
+        </div>
+        <a href="#" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER DE BOAS-VINDAS -->
+  <section class="banner">
+    <div class="container">
+      <div class="banner-texto">
+        <h1>Bem-vindo ao sistema da<br><span>Clínica Fácil</span></h1>
+        <p>Cuidando de pessoas, construindo vidas.</p>
+        <div class="linha-decorativa"></div>
+      </div>
+      <div class="banner-imagem">
+        <!-- Desenho de cruz médica no fundo do banner -->
+        <i class="fa-solid fa-house-medical"></i>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    
+    <!-- INDICADORES RÁPIDOS (Prontos para integração com o Banco de Dados) -->
+    <section class="indicadores">
+      
+      <!-- Card Pacientes -->
+      <div class="card-indicador">
+        <div class="icone-indicador"><i class="fa-solid fa-users"></i></div>
+        <div class="texto-indicador">
+          <!-- Aqui o JS/SQL vai injetar o número. Ex: <h2 id="total-pacientes">0</h2> -->
+          <h2 class="dado-dinamico">—</h2> 
+          <p>Pacientes Cadastrados</p>
+        </div>
+      </div>
+
+      <!-- Card Médicos -->
+      <div class="card-indicador">
+        <div class="icone-indicador"><i class="fa-solid fa-user-doctor"></i></div>
+        <div class="texto-indicador">
+          <!-- Aqui o JS/SQL vai injetar o número -->
+          <h2 class="dado-dinamico">—</h2>
+          <p>Médicos Cadastrados</p>
+        </div>
+      </div>
+
+      <!-- Card Consultas -->
+      <div class="card-indicador">
+        <div class="icone-indicador"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="texto-indicador">
+          <!-- Aqui o JS/SQL vai injetar o número -->
+          <h2 class="dado-dinamico">—</h2>
+          <p>Consultas do Dia</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MENU DE NAVEGAÇÃO EM GRADE -->
+    <section class="menu-grade">
+      
+      <a href="pacientes.html" class="bloco-menu">
+        <div class="bloco-icone"><i class="fa-solid fa-users"></i></div>
+        <div class="bloco-texto">
+          <h3>Pacientes</h3>
+          <p>Gerenciar pacientes</p>
+        </div>
+        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
+      </a>
+
+      <a href="medicos.html" class="bloco-menu">
+        <div class="bloco-icone"><i class="fa-solid fa-user-doctor"></i></div>
+        <div class="bloco-texto">
+          <h3>Médicos</h3>
+          <p>Gerenciar médicos</p>
+        </div>
+        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
+      </a>
+
+      <a href="consultas.html" class="bloco-menu">
+        <div class="bloco-icone"><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="bloco-texto">
+          <h3>Consultas</h3>
+          <p>Agendar e cancelar</p>
+        </div>
+        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
+      </a>
+
+      <a href="cadastros.html" class="bloco-menu">
+        <div class="bloco-icone"><i class="fa-solid fa-gear"></i></div>
+        <div class="bloco-texto">
+          <h3>Cadastros</h3>
+          <p>Gerenciar usuários</p>
+        </div>
+        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
+      </a>
+
+      <a href="historico.html" class="bloco-menu">
+        <div class="bloco-icone"><i class="fa-solid fa-clipboard-list"></i></div>
+        <div class="bloco-texto">
+          <h3>Histórico</h3>
+          <p>Consultar atendimentos</p>
+        </div>
+        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
+      </a>
+
+      <a href="relatorios.html" class="bloco-menu">
+        <div class="bloco-icone"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="bloco-texto">
+          <h3>Relatórios</h3>
+          <p>Visualizar indicadores</p>
+        </div>
+        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
+      </a>
+
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="rodape">
+    <div class="container">
+      <p><i class="fa-solid fa-heart-pulse"></i> Nossa missão é cuidar de você!</p>
+      <p>Clínica Fácil © 2026</p>
+    </div>
+  </footer>
+
+</body>
+</html>
