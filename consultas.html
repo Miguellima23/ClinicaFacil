@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Fácil - Consultas</title>
+  
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/formularios.css" />
+  <link rel="stylesheet" href="css/responsivo.css" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo-flex">
+      <div class="logo">
+        <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
+        <div class="logo-texto">
+          <strong>Clínica Fácil</strong>
+          <span>Saúde e Bem-estar</span>
+        </div>
+      </div>
+      <div class="usuario">
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div>
+            <strong>Olá, Usuário</strong>
+            <span>Administrador</span>
+          </div>
+        </div>
+        <a href="index.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="pagina-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-calendar-days"></i> Consultas</h1>
+      <p>Agende, visualize e gerencie as consultas da clínica.</p>
+    </div>
+  </div>
+
+  <main class="container layout-pagina">
+    
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <a href="#" class="btn-primario"><i class="fa-solid fa-plus"></i> Nova Consulta</a>
+      
+      <div class="card-lateral">
+        <i class="fa-solid fa-calendar-day icone-lateral"></i>
+        <h2>12</h2>
+        <p>Consultas Hoje</p>
+      </div>
+      <div class="card-lateral">
+        <i class="fa-solid fa-clock icone-lateral"></i>
+        <h2>05</h2>
+        <p>Aguardando</p>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="conteudo-principal">
+      
+      <!-- CALENDÁRIO MELHORADO -->
+      <div class="calendario-moderno">
+        <div class="calendario-topo">
+          <h3>Novembro 2026</h3>
+          <div class="calendario-botoes">
+            <button><i class="fa-solid fa-chevron-left"></i></button>
+            <button><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="calendario-dias-semana">
+          <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+        </div>
+        <div class="calendario-grid">
+          <!-- Dias vazios para alinhar o dia 1 no domingo -->
+          <span class="vazio"></span><span class="vazio"></span><span class="vazio"></span>
+          <span>1</span><span>2</span><span>3</span><span>4</span>
+          <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+          <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span class="hoje">17</span><span>18</span>
+          <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+          <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+        </div>
+      </div>
+
+      <!-- LISTA DE CONSULTAS (ESTILO TIMELINE) -->
+      <div class="lista-consultas">
+        <div class="lista-header">
+          <h3>Agenda de Hoje (17/11)</h3>
+          <a href="#">Ver todas</a>
+        </div>
+
+        <!-- Consulta 1 -->
+        <div class="card-consulta">
+          <div class="consulta-horario">
+            <strong>08:00</strong>
+            <span>Manhã</span>
+          </div>
+          <div class="consulta-info">
+            <h4>Maria Silva Santos</h4>
+            <p><i class="fa-solid fa-user-doctor"></i> Dr. Carlos Mendes - Clínica Geral</p>
+          </div>
+          <div class="consulta-status">
+            <span class="tag confirmada"><i class="fa-solid fa-check"></i> Confirmada</span>
+          </div>
+        </div>
+
+        <!-- Consulta 2 -->
+        <div class="card-consulta">
+          <div class="consulta-horario">
+            <strong>09:30</strong>
+            <span>Manhã</span>
+          </div>
+          <div class="consulta-info">
+            <h4>João Pereira Lima</h4>
+            <p><i class="fa-solid fa-user-doctor"></i> Dra. Ana Souza - Cardiologia</p>
+          </div>
+          <div class="consulta-status">
+            <span class="tag confirmada"><i class="fa-solid fa-check"></i> Confirmada</span>
+          </div>
+        </div>
+
+        <!-- Consulta 3 -->
+        <div class="card-consulta">
+          <div class="consulta-horario">
+            <strong>11:00</strong>
+            <span>Manhã</span>
+          </div>
+          <div class="consulta-info">
+            <h4>Ana Costa Oliveira</h4>
+            <p><i class="fa-solid fa-user-doctor"></i> Dr. Roberto Alves - Pediatria</p>
+          </div>
+          <div class="consulta-status">
+            <span class="tag pendente"><i class="fa-solid fa-clock"></i> Pendente</span>
+          </div>
+        </div>
+
+        <!-- Consulta 4 -->
+        <div class="card-consulta">
+          <div class="consulta-horario">
+            <strong>14:00</strong>
+            <span>Tarde</span>
+          </div>
+          <div class="consulta-info">
+            <h4>Lucas Fernandes</h4>
+            <p><i class="fa-solid fa-user-doctor"></i> Dra. Ana Souza - Cardiologia</p>
+          </div>
+          <div class="consulta-status">
+            <span class="tag confirmada"><i class="fa-solid fa-check"></i> Confirmada</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

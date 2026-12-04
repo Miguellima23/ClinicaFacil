@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Fácil - Histórico / Relatórios</title>
+  
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/formularios.css" />
+  <link rel="stylesheet" href="css/responsivo.css" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container topo-flex">
+      <div class="logo">
+        <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
+        <div class="logo-texto">
+          <strong>Clínica Fácil</strong>
+          <span>Saúde e Bem-estar</span>
+        </div>
+      </div>
+      <div class="usuario">
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div>
+            <strong>Olá, Usuário</strong>
+            <span>Administrador</span>
+          </div>
+        </div>
+        <a href="index.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="pagina-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-clipboard-list"></i> Histórico e Relatórios</h1>
+      <p>Consulte o histórico de atendimentos e visualize indicadores.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Barra de Filtros -->
+    <div class="barra-filtros">
+      <input type="text" placeholder="Buscar por paciente...">
+      <input type="date">
+      <input type="date">
+      <button class="btn-primario">Pesquisar</button>
+    </div>
+
+    <!-- Cards de Resumo -->
+    <div class="relatorios-grid">
+      <div class="card-relatorio">
+        <i class="fa-solid fa-users icone-relatorio"></i>
+        <h2>—</h2>
+        <p>Pacientes</p>
+      </div>
+      <div class="card-relatorio">
+        <i class="fa-solid fa-user-doctor icone-relatorio"></i>
+        <h2>—</h2>
+        <p>Médicos</p>
+      </div>
+      <div class="card-relatorio">
+        <i class="fa-solid fa-calendar-check icone-relatorio"></i>
+        <h2>—</h2>
+        <p>Consultas Realizadas</p>
+      </div>
+    </div>
+
+    <!-- Gráfico de Barras feito com CSS -->
+    <div class="grafico-container">
+      <h3>Consultas por Especialidade</h3>
+      <div class="grafico-barras">
+        <div class="barra-grupo">
+          <div class="barra" style="height: 80%;"></div>
+          <span>Clínica Geral</span>
+        </div>
+        <div class="barra-grupo">
+          <div class="barra" style="height: 50%;"></div>
+          <span>Cardiologia</span>
+        </div>
+        <div class="barra-grupo">
+          <div class="barra" style="height: 30%;"></div>
+          <span>Pediatria</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,54 +1,76 @@
-/* ===== RESPONSIVIDADE (CELULAR E TABLET) ===== */
 
+
+/* Tablets (até 900px) */
 @media (max-width: 900px) {
-  .indicadores {
-    grid-template-columns: 1fr 1fr;
-  }
-  
-  .banner h1 {
-    font-size: 2rem;
-  }
+  .indicadores { grid-template-columns: 1fr 1fr; }
+  .banner h1 { font-size: 2rem; }
+
+  .layout-pagina { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .sidebar .btn-primario { width: 100%; }
+  .card-lateral { flex: 1; min-width: 150px; }
+
+  /* Ajustes do Dashboard e Menu */
+  .dashboard-cards { grid-template-columns: 1fr 1fr; margin-top: -30px; }
+  .menu-grade-3 { grid-template-columns: 1fr 1fr; }
+  .relatorios-grid { grid-template-columns: 1fr 1fr; }
 }
 
+/* Celulares (até 600px) */
 @media (max-width: 600px) {
-  .topo-flex {
+  .topo-flex { flex-direction: column; gap: 15px; text-align: center; }
+  .usuario { width: 100%; justify-content: space-between; }
+
+  .banner { padding: 40px 0; text-align: center; }
+  .banner .container { flex-direction: column; }
+  .linha-decorativa { margin: 0 auto; }
+  .banner-imagem i { display: none; }
+
+  .indicadores { grid-template-columns: 1fr; margin-top: -20px; }
+  .menu-grade { grid-template-columns: 1fr; }
+  .bloco-menu { padding: 15px; }
+
+  .pagina-header { padding: 30px 0; text-align: center; }
+  .pagina-header h1 { justify-content: center; }
+  
+  /* Dashboard no Celular */
+  .dashboard-cards { grid-template-columns: 1fr; margin-top: -20px; }
+  
+  /* Layout no Celular */
+  .sidebar { flex-direction: column; }
+  .filtro-rapido { display: none; /* Esconde o filtro lateral no celular para não poluir */ }
+
+  .barra-pesquisa, .barra-filtros { flex-direction: column; }
+  .barra-pesquisa button { padding: 12px; }
+
+  /* Tabela no Celular */
+  .tabela th, .tabela td { padding: 10px; font-size: 0.85rem; }
+  .info-usuario { flex-direction: column; align-items: flex-start; gap: 5px; }
+  .avatar { display: none; /* Esconde o avatar no celular para caber a tabela */ }
+  .acoes-tabela { flex-direction: column; gap: 5px; }
+
+  /* Paginação */
+  .paginacao { flex-direction: column; gap: 15px; text-align: center; }
+
+  /* Gráficos e outros */
+  .menu-grade-3 { grid-template-columns: 1fr; }
+  .relatorios-grid { grid-template-columns: 1fr; }
+  .grafico-barras { height: 150px; }
+  .barra { width: 30px; }
+
+  /* Página de Consultas */
+  .card-consulta {
     flex-direction: column;
-    gap: 15px;
-    text-align: center;
-  }
-
-  .usuario {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .banner {
-    padding: 40px 0;
-    text-align: center;
-  }
-
-  .banner .container {
-    flex-direction: column;
-  }
-
-  .linha-decorativa {
-    margin: 0 auto;
-  }
-
-  .banner-imagem i {
-    display: none; /* Esconde o desenho grande no celular para não atrapalhar */
-  }
-
-  .indicadores {
-    grid-template-columns: 1fr;
-    margin-top: -20px;
-  }
-
-  .menu-grade {
-    grid-template-columns: 1fr;
-  }
-
-  .bloco-menu {
+    align-items: flex-start;
+    gap: 10px;
     padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin-bottom: 10px;
   }
+  .consulta-horario { flex-direction: row; gap: 10px; width: 100%; padding: 5px 10px; }
+  .consulta-horario strong { font-size: 1rem; }
+  .consulta-status { text-align: left; width: 100%; margin-top: 5px; }
+  .calendario-grid span { padding: 6px; font-size: 0.85rem; }
+  .calendario-dias-semana span { font-size: 0.75rem; }
 }

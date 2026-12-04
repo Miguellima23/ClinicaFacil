@@ -1,4 +1,4 @@
-/* ===== RESET E VARIÁVEIS ===== */
+
 * {
   margin: 0;
   padding: 0;
@@ -7,17 +7,14 @@
 }
 
 :root {
-  /* Paleta de Cores da Clínica Fácil */
   --azul-escuro: #1e3a8a;
   --azul-hover: #152c6b;
   --azul-claro: #3b82f6;
   --azul-destaque: #93c5fd;
-  
   --fundo-pagina: #f8fafc;
   --texto-principal: #1e293b;
   --texto-secundario: #64748b;
   --branco: #ffffff;
-  
   --borda-raio: 12px;
 }
 
@@ -27,14 +24,13 @@ body {
   line-height: 1.5;
 }
 
-/* Container que centraliza o conteúdo na tela */
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
-/* ===== 1. CABEÇALHO (TOPO) ===== */
+/* ===== CABEÇALHO (TOPO) ===== */
 .topo {
   background-color: var(--branco);
   border-bottom: 2px solid var(--azul-escuro);
@@ -48,7 +44,6 @@ body {
   align-items: center;
 }
 
-/* Logo feita em CSS */
 .logo {
   display: flex;
   align-items: center;
@@ -85,7 +80,6 @@ body {
   font-weight: 500;
 }
 
-/* Área do Usuário */
 .usuario {
   display: flex;
   align-items: center;
@@ -108,14 +102,8 @@ body {
   flex-direction: column;
 }
 
-.usuario-info strong {
-  font-size: 0.95rem;
-}
-
-.usuario-info span {
-  font-size: 0.8rem;
-  color: var(--texto-secundario);
-}
+.usuario-info strong { font-size: 0.95rem; }
+.usuario-info span { font-size: 0.8rem; color: var(--texto-secundario); }
 
 .btn-sair {
   color: var(--azul-escuro);
@@ -129,169 +117,7 @@ body {
   transform: translateX(3px);
 }
 
-/* ===== 2. BANNER AZUL ESCURO ===== */
-.banner {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-  padding: 60px 0;
-  color: var(--branco);
-  overflow: hidden;
-  position: relative;
-}
-
-.banner .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.banner h1 {
-  font-size: 2.5rem;
-  font-weight: 400;
-  margin-bottom: 10px;
-}
-
-.banner h1 span {
-  font-weight: 700;
-  color: var(--azul-destaque);
-}
-
-.banner p {
-  font-size: 1.2rem;
-  color: #cbd5e1;
-  margin-bottom: 20px;
-}
-
-.linha-decorativa {
-  width: 80px;
-  height: 4px;
-  background-color: var(--azul-destaque);
-  border-radius: 2px;
-}
-
-/* Desenho da casinha médica no fundo do banner */
-.banner-imagem i {
-  font-size: 10rem;
-  color: rgba(255, 255, 255, 0.1);
-  position: absolute;
-  right: 10%;
-  top: 10%;
-}
-
-/* ===== 3. CARDS DE INDICADORES ===== */
-.indicadores {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: -30px; /* Sobe os cards para ficarem metade no banner */
-  margin-bottom: 40px;
-  position: relative;
-  z-index: 10;
-}
-
-.card-indicador {
-  background: var(--branco);
-  border-radius: var(--borda-raio);
-  padding: 25px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-  border-left: 5px solid var(--azul-escuro);
-}
-
-.icone-indicador {
-  background-color: var(--azul-escuro);
-  color: var(--branco);
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.8rem;
-}
-
-.texto-indicador h2 {
-  font-size: 2rem;
-  color: var(--texto-principal);
-}
-
-/* Traço que fica no lugar dos números (para quando ligar o BD) */
-.dado-dinamico {
-  color: var(--azul-escuro) !important;
-  font-weight: 700;
-}
-
-.texto-indicador p {
-  color: var(--texto-secundario);
-  font-size: 0.95rem;
-}
-
-/* ===== 4. MENU DE NAVEGAÇÃO EM GRADE ===== */
-.menu-grade {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-bottom: 60px;
-}
-
-.bloco-menu {
-  background: var(--branco);
-  border-radius: var(--borda-raio);
-  padding: 25px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  text-decoration: none;
-  color: var(--texto-principal);
-  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-  transition: all 0.3s ease;
-  border: 1px solid #e2e8f0;
-}
-
-.bloco-menu:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.15);
-  border-color: var(--azul-escuro);
-}
-
-.bloco-icone {
-  background-color: var(--azul-escuro);
-  color: var(--branco);
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 1.5rem;
-}
-
-.bloco-texto {
-  flex: 1;
-}
-
-.bloco-texto h3 {
-  font-size: 1.2rem;
-  margin-bottom: 4px;
-}
-
-.bloco-texto p {
-  color: var(--texto-secundario);
-  font-size: 0.9rem;
-}
-
-.bloco-seta {
-  color: #cbd5e1;
-  font-size: 1.2rem;
-  transition: 0.3s;
-}
-
-.bloco-menu:hover .bloco-seta {
-  color: var(--azul-escuro);
-}
-
-/* ===== 5. RODAPÉ ===== */
+/* ===== RODAPÉ ===== */
 .rodape {
   background-color: var(--branco);
   padding: 30px 0;
@@ -301,6 +127,41 @@ body {
   font-size: 0.9rem;
 }
 
-.rodape i {
+.rodape i { color: var(--azul-escuro); }
+
+/* ===== BOTÕES PADRÃO ===== */
+.btn-primario {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  padding: 15px;
+  text-align: center;
+  border-radius: var(--borda-raio);
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primario:hover { background-color: var(--azul-claro); }
+
+.btn-secundario {
+  background-color: transparent;
   color: var(--azul-escuro);
+  border: 2px solid var(--azul-escuro);
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.btn-secundario:hover {
+  background-color: var(--azul-escuro);
+  color: var(--branco);
 }

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Fácil - Médicos</title>
+  
+  <!-- Chamando os arquivos CSS -->
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/formularios.css" />
+  <link rel="stylesheet" href="css/responsivo.css" />
+  
+  <!-- Ícones FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO PADRÃO -->
+  <header class="topo">
+    <div class="container topo-flex">
+      <div class="logo">
+        <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
+        <div class="logo-texto">
+          <strong>Clínica Fácil</strong>
+          <span>Saúde e Bem-estar</span>
+        </div>
+      </div>
+      <div class="usuario">
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div>
+            <strong>Olá, Usuário</strong>
+            <span>Administrador</span>
+          </div>
+        </div>
+        <a href="index.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- TÍTULO DA PÁGINA -->
+  <div class="pagina-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-user-doctor"></i> Médicos</h1>
+      <p>Gerencie os médicos, CRM e especialidades da clínica.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <!-- CARDS DE RESUMO (DASHBOARD) -->
+    <section class="dashboard-cards">
+      <div class="card-resumo">
+        <div class="icone-resumo azul"><i class="fa-solid fa-user-doctor"></i></div>
+        <div>
+          <h3>—</h3>
+          <p>Total de Médicos</p>
+        </div>
+      </div>
+      <div class="card-resumo">
+        <div class="icone-resumo verde"><i class="fa-solid fa-stethoscope"></i></div>
+        <div>
+          <h3>—</h3>
+          <p>Clínicos Gerais</p>
+        </div>
+      </div>
+      <div class="card-resumo">
+        <div class="icone-resumo vermelho"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div>
+          <h3>—</h3>
+          <p>Cardiologistas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <div class="layout-pagina">
+      
+      <!-- BARRA LATERAL -->
+      <aside class="sidebar">
+        <a href="#" class="btn-primario"><i class="fa-solid fa-plus"></i> Cadastrar Médico</a>
+        
+        <div class="filtro-rapido">
+          <h4><i class="fa-solid fa-filter"></i> Filtrar por Especialidade</h4>
+          <ul class="lista-filtros">
+            <li class="ativo">Todas</li>
+            <li>Clínica Geral</li>
+            <li>Cardiologia</li>
+            <li>Pediatria</li>
+            <li>Dermatologia</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <div class="conteudo-principal">
+        
+        <!-- Barra de Pesquisa -->
+        <div class="barra-pesquisa">
+          <input type="text" placeholder="Buscar médico por nome ou CRM...">
+          <button><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+        </div>
+
+        <!-- Tabela de Médicos -->
+        <div class="tabela-container">
+          <table class="tabela tabela-moderna">
+            <thead>
+              <tr>
+                <th>Médico</th>
+                <th>CRM</th>
+                <th>Especialidade</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="info-usuario">
+                    <div class="avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div>
+                      <strong>Dr. Carlos Mendes</strong>
+                      <span>carlos@clinica.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td>12345-SP</td>
+                <td><span class="tag-especialidade">Clínica Geral</span></td>
+                <td><span class="tag ativo">Ativo</span></td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn-acao editar" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn-acao excluir" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="info-usuario">
+                    <div class="avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div>
+                      <strong>Dra. Ana Souza</strong>
+                      <span>ana.souza@clinica.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td>67890-SP</td>
+                <td><span class="tag-especialidade">Cardiologia</span></td>
+                <td><span class="tag ativo">Ativo</span></td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn-acao editar" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn-acao excluir" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="info-usuario">
+                    <div class="avatar"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div>
+                      <strong>Dr. Roberto Alves</strong>
+                      <span>roberto@clinica.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td>45678-SP</td>
+                <td><span class="tag-especialidade">Pediatria</span></td>
+                <td><span class="tag inativo">Inativo</span></td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn-acao editar" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn-acao excluir" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Paginação -->
+        <div class="paginacao">
+          <span>Mostrando 1-3 de 146 médicos</span>
+          <div class="botoes-paginacao">
+            <button><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="ativo">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
