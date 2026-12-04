@@ -1,5 +1,5 @@
 -- =====================================================
--- 9. ATIVAR ROW LEVEL SECURITY (RLS)
+-- ATIVAR ROW LEVEL SECURITY (RLS)
 -- As politicas de acesso serao configuradas na etapa
 -- de autenticacao e integracao com o JavaScript.
 -- =====================================================
