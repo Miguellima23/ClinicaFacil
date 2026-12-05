@@ -51,10 +51,37 @@ CREATE TABLE IF NOT EXISTS public.pacientes (
     -- Verifica se o CPF possui 11 digitos
     CONSTRAINT chk_cpf
         CHECK (cpf ~ '^[0-9]{11}$'),
+        
+-- Valida a data de nascimento dos pacientes
 
-    -- Impede datas de nascimento futuras
-    CONSTRAINT chk_data_nascimento
-        CHECK (data_nascimento <= CURRENT_DATE)
+CREATE OR REPLACE FUNCTION public.validar_data_nascimento()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF NEW.data_nascimento > CURRENT_DATE THEN
+        RAISE EXCEPTION
+            'A data de nascimento nao pode ser futura.';
+    END IF;
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+-- Executa a validacao antes de inserir ou atualizar
+-- a data de nascimento.
+
+DROP TRIGGER IF EXISTS trg_validar_data_nascimento
+ON public.pacientes;
+
+CREATE TRIGGER trg_validar_data_nascimento
+BEFORE INSERT OR UPDATE OF data_nascimento
+ON public.pacientes
+FOR EACH ROW
+EXECUTE FUNCTION public.validar_data_nascimento();
 
 );
 
