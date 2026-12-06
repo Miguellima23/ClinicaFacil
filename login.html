@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Clínica Fácil</title>
+
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/formularios.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="login-pagina">
+        <section class="login-card">
+            <div class="login-marca">
+                <div class="login-icone"><i class="fa-solid fa-plus"></i></div>
+                <div>
+                    <h1>Clínica Fácil</h1>
+                    <p>Saúde e Bem-estar</p>
+                </div>
+            </div>
+
+            <h2>Acesso ao sistema</h2>
+
+            <form id="formLogin" class="login-formulario">
+                <div class="campo-formulario">
+                    <label for="email">E-mail</label>
+                    <div class="campo-input">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Digite seu e-mail" autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="senha">Senha</label>
+                    <div class="campo-input">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primario login-botao">Entrar</button>
+                <p id="mensagemLogin" class="login-mensagem" role="alert"></p>
+            </form>
+        </section>
+    </main>
+
+    <script type="module" src="./js/autenticacao.js"></script>
+
+</body>
+</html>

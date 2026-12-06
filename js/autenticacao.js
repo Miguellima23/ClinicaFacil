@@ -58,3 +58,29 @@ export async function obterPerfilUsuario(userId) {
 
   return data;
 }
+
+const formularioLogin = document.querySelector('#formLogin');
+
+if (formularioLogin) {
+  const mensagemLogin = document.querySelector('#mensagemLogin');
+  const botaoLogin = formularioLogin.querySelector('button[type="submit"]');
+
+  formularioLogin.addEventListener('submit', async (evento) => {
+    evento.preventDefault();
+
+    const email = document.querySelector('#email').value;
+    const senha = document.querySelector('#senha').value;
+    botaoLogin.disabled = true;
+    mensagemLogin.textContent = '';
+
+    const resultado = await entrar(email, senha);
+
+    botaoLogin.disabled = false;
+
+    if (resultado.ok) {
+      window.location.href = 'index.html';
+    } else if (!mensagemLogin.textContent) {
+      mensagemLogin.textContent = 'Não foi possível realizar o acesso.';
+    }
+  });
+}
