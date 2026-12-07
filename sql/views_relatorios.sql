@@ -115,6 +115,7 @@ GROUP BY status;
 CREATE OR REPLACE VIEW public.vw_historico_pacientes
 WITH (security_invoker = true)
 AS
+
 SELECT
     p.id AS paciente_id,
     p.nome AS paciente,
@@ -142,7 +143,14 @@ INNER JOIN public.especialidades e
     ON m.especialidade_id = e.id
 
 LEFT JOIN public.atendimentos a
-    ON c.id = a.consulta_id;
+    ON c.id = a.consulta_id
+
+-- Somente administrador e medico podem consultar
+-- o historico detalhado dos pacientes.
+WHERE (
+    SELECT public.usuario_perfil_atual()
+) IN ('administrador', 'medico');
+
 
 
 -- 6. EVOLUCAO MENSAL DAS CONSULTAS
