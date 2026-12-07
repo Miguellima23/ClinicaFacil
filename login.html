@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Fácil - Login</title>
+  
+  
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-body">
+
+  <div class="login-card">
+    
+    <!-- Topo do Card (Logo e Título) -->
+    <div class="login-header">
+      <div class="logo-login">
+        <i class="fa-solid fa-plus"></i>
+      </div>
+      <h1>Clínica Fácil</h1>
+      <p>Acesse sua conta para continuar</p>
+    </div>
+
+    <!-- Formulário -->
+    <form action="index.html" method="GET" class="login-form">
+      
+      <div class="form-group">
+        <label>E-mail</label>
+        <div class="input-com-icone">
+          <i class="fa-solid fa-envelope"></i>
+          <input type="email" name="email" class="form-control" placeholder="seu@email.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Senha</label>
+        <div class="input-com-icone">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" name="senha" class="form-control" placeholder="********" required>
+        </div>
+      </div>
+
+      <div class="login-opcoes">
+        <label class="lembrar">
+          <input type="checkbox"> Lembrar de mim
+        </label>
+        <a href="#" class="esqueceu-senha">Esqueceu a senha?</a>
+      </div>
+
+      <!-- Botão Entrar -->
+      <button type="submit" class="btn-primario btn-login">
+        Entrar <i class="fa-solid fa-arrow-right-to-bracket"></i>
+      </button>
+      
+    </form>
+
+    <div class="login-rodape">
+      <p>Não tem acesso? <a href="#">Fale com o administrador</a></p>
+    </div>
+  </div>
+
+</body>
+</html>

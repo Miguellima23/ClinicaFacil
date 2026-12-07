@@ -1,0 +1,184 @@
+/* ===== FUNDO DA PÁGINA ===== */
+.login-body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+/* ===== CARD DE LOGIN ===== */
+.login-card {
+  background: var(--branco, #ffffff);
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  animation: subir 0.5s ease-out;
+}
+
+/* Animação suave para o card aparecer */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TOPO (LOGO E TÍTULO) ===== */
+.login-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo-login {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--azul-escuro, #1e3a8a), var(--azul-claro, #3b82f6));
+  color: var(--branco, #ffffff);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  margin: 0 auto 20px auto;
+  box-shadow: 0 10px 20px rgba(30, 58, 138, 0.3);
+}
+
+.login-header h1 {
+  font-size: 1.8rem;
+  color: var(--texto-principal, #1e293b);
+  margin-bottom: 8px;
+}
+
+.login-header p {
+  color: var(--texto-secundario, #64748b);
+  font-size: 0.95rem;
+}
+
+/* ===== CAMPOS DE INPUT ===== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--texto-secundario, #64748b);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.input-com-icone {
+  position: relative;
+}
+
+.input-com-icone i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 1.1rem;
+}
+
+.input-com-icone .form-control {
+  width: 100%;
+  padding: 14px 15px 14px 45px; /* Espaço para o ícone na esquerda */
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: 0.2s;
+  background: #f8fafc;
+}
+
+.input-com-icone .form-control:focus {
+  border-color: var(--azul-escuro, #1e3a8a);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+}
+
+/* ===== OPÇÕES (LEMBRAR / ESQUECEU) ===== */
+.login-opcoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  font-size: 0.85rem;
+}
+
+.lembrar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-secundario, #64748b);
+  cursor: pointer;
+}
+
+.lembrar input[type="checkbox"] {
+  accent-color: var(--azul-escuro, #1e3a8a); /* Cor do checkbox */
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.esqueceu-senha {
+  color: var(--azul-escuro, #1e3a8a);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.esqueceu-senha:hover {
+  color: var(--azul-claro, #3b82f6);
+}
+
+/* ===== BOTÃO ENTRAR ===== */
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+}
+
+/* ===== RODAPÉ ===== */
+.login-rodape {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--texto-secundario, #64748b);
+}
+
+.login-rodape a {
+  color: var(--azul-escuro, #1e3a8a);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-rodape a:hover {
+  text-decoration: underline;
+}
+
+/* ===== RESPONSIVIDADE PARA CELULAR ===== */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+  }
+  
+  .login-header h1 {
+    font-size: 1.5rem;
+  }
+}

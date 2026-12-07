@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Fácil - Agendar Consulta</title>
+  
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="css/formularios.css" />
+  <link rel="stylesheet" href="css/responsivo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="topo">
+     <a href="index.html" class="logo">
+        <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
+        <div class="logo-texto">
+          <strong>Clínica Fácil</strong>
+          <span>Saúde e Bem-estar</span>
+        </div>
+      <div class="usuario">
+        <div class="usuario-info"><i class="fa-solid fa-circle-user"></i><div><strong>Olá, Usuário</strong><span>Administrador</span></div></div>
+        <a href="index.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="pagina-header">
+    <div class="container">
+      <h1><i class="fa-solid fa-calendar-plus"></i> Agendar Consulta</h1>
+      <p>Preencha os dados abaixo para agendar uma nova consulta.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="tabela-container" style="padding: 30px; max-width: 800px; margin: 0 auto 60px auto;">
+      
+      <form action="consultas.html" method="GET">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+          <div>
+            <label style="display:block; margin-bottom:5px; color:var(--texto-secundario);">Paciente</label>
+            <!-- Futuramente virá do banco de dados -->
+            <select name="paciente_id" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:8px;" required>
+              <option value="">Selecione o paciente...</option>
+              <option value="1">João Silva Teste</option>
+              <option value="2">Maria Oliveira Teste</option>
+              <option value="3">Pedro Santos Teste</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; margin-bottom:5px; color:var(--texto-secundario);">Médico</label>
+            <select name="medico_id" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:8px;" required>
+              <option value="">Selecione o médico...</option>
+              <option value="1">Dra. Carla Mendes - Cardiologia</option>
+              <option value="2">Dr. Roberto Almeida - Pediatria</option>
+              <option value="5">Dr. Paulo Henrique - Clínica Geral</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label style="display:block; margin-bottom:5px; color:var(--texto-secundario);">Data e Horário</label>
+          <!-- O banco usa TIMESTAMPTZ. Esse input manda data e hora juntos -->
+          <input type="datetime-local" name="data_hora" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:8px;" required>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+          <label style="display:block; margin-bottom:5px; color:var(--texto-secundario);">Motivo da Consulta</label>
+          <textarea name="motivo" rows="3" placeholder="Descreva o motivo (opcional)..." style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:8px; font-family: inherit;"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 15px; justify-content: flex-end;">
+          <a href="consultas.html" class="btn-secundario">Cancelar</a>
+          <button type="submit" class="btn-primario" style="padding: 10px 30px;">Agendar Consulta</button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -8,29 +8,25 @@
   <link rel="stylesheet" href="css/estilo.css" />
   <link rel="stylesheet" href="css/formularios.css" />
   <link rel="stylesheet" href="css/responsivo.css" />
-  
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
   <header class="topo">
     <div class="container topo-flex">
-      <div class="logo">
+      <a href="index.html" class="logo">
         <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
         <div class="logo-texto">
           <strong>Clínica Fácil</strong>
           <span>Saúde e Bem-estar</span>
         </div>
-      </div>
+      </a>
       <div class="usuario">
         <div class="usuario-info">
           <i class="fa-solid fa-circle-user"></i>
-          <div>
-            <strong>Olá, Usuário</strong>
-            <span>Administrador</span>
-          </div>
+          <div><strong>Olá, Usuário</strong><span>Administrador</span></div>
         </div>
-        <a href="index.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
@@ -43,37 +39,24 @@
   </div>
 
   <main class="container">
-    
-    <!-- CARDS DE RESUMO (Baseados na View vw_dashboard_resumo) -->
     <section class="dashboard-cards">
       <div class="card-resumo">
         <div class="icone-resumo azul"><i class="fa-solid fa-calendar-check"></i></div>
-        <div>
-          <h3>—</h3>
-          <p>Agendadas</p>
-        </div>
+        <div><h3>—</h3><p>Agendadas</p></div>
       </div>
       <div class="card-resumo">
         <div class="icone-resumo verde"><i class="fa-solid fa-check-double"></i></div>
-        <div>
-          <h3>—</h3>
-          <p>Realizadas</p>
-        </div>
+        <div><h3>—</h3><p>Realizadas</p></div>
       </div>
       <div class="card-resumo">
         <div class="icone-resumo vermelho"><i class="fa-solid fa-ban"></i></div>
-        <div>
-          <h3>—</h3>
-          <p>Canceladas</p>
-        </div>
+        <div><h3>—</h3><p>Canceladas</p></div>
       </div>
     </section>
 
     <div class="layout-pagina">
-      
       <aside class="sidebar">
         <a href="form_consulta.html" class="btn-primario"><i class="fa-solid fa-plus"></i> Nova Consulta</a>
-        
         <div class="filtro-rapido">
           <h4><i class="fa-solid fa-filter"></i> Filtrar por Status</h4>
           <ul class="lista-filtros">
@@ -91,77 +74,41 @@
           <button><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
         </div>
 
-        <!-- Lista de Consultas (Timeline) -->
         <div class="lista-consultas">
           <div class="lista-header">
             <h3>Consultas Recentes</h3>
             <a href="#">Ver todas</a>
           </div>
 
-          <!-- Consulta 1 -->
           <div class="card-consulta">
-            <div class="consulta-horario">
-              <strong>08:00</strong>
-              <span>Hoje</span>
-            </div>
+            <div class="consulta-horario"><strong>09:00</strong><span>08/12</span></div>
             <div class="consulta-info">
-              <h4>Maria Silva Santos</h4>
-              <p><i class="fa-solid fa-user-doctor"></i> Dr. Carlos Mendes - Clínica Geral</p>
+              <h4>Lucas Ferreira Teste</h4>
+              <p><i class="fa-solid fa-user-doctor"></i> Dr. Paulo Henrique - Clinica Geral</p>
             </div>
-            <div class="consulta-status">
-              <span class="tag confirmada"><i class="fa-solid fa-check"></i> Realizada</span>
-            </div>
+            <div class="consulta-status"><span class="tag agendada"><i class="fa-solid fa-clock"></i> Agendada</span></div>
           </div>
 
-          <!-- Consulta 2 -->
           <div class="card-consulta">
-            <div class="consulta-horario">
-              <strong>09:30</strong>
-              <span>Hoje</span>
-            </div>
+            <div class="consulta-horario"><strong>09:00</strong><span>10/11</span></div>
             <div class="consulta-info">
-              <h4>João Pereira Lima</h4>
-              <p><i class="fa-solid fa-user-doctor"></i> Dra. Ana Souza - Cardiologia</p>
+              <h4>João Silva Teste</h4>
+              <p><i class="fa-solid fa-user-doctor"></i> Dra. Carla Mendes - Cardiologia</p>
             </div>
-            <div class="consulta-status">
-              <span class="tag confirmada"><i class="fa-solid fa-check"></i> Realizada</span>
-            </div>
+            <div class="consulta-status"><span class="tag realizada"><i class="fa-solid fa-check"></i> Realizada</span></div>
           </div>
 
-          <!-- Consulta 3 -->
           <div class="card-consulta">
-            <div class="consulta-horario">
-              <strong>11:00</strong>
-              <span>Amanhã</span>
-            </div>
+            <div class="consulta-horario"><strong>15:00</strong><span>20/11</span></div>
             <div class="consulta-info">
-              <h4>Ana Costa Oliveira</h4>
-              <p><i class="fa-solid fa-user-doctor"></i> Dr. Roberto Alves - Pediatria</p>
+              <h4>Maria Oliveira Teste</h4>
+              <p><i class="fa-solid fa-user-doctor"></i> Dra. Fernanda Lima - Dermatologia</p>
             </div>
-            <div class="consulta-status">
-              <span class="tag pendente"><i class="fa-solid fa-clock"></i> Agendada</span>
-            </div>
+            <div class="consulta-status"><span class="tag cancelada"><i class="fa-solid fa-xmark"></i> Cancelada</span></div>
           </div>
-
-          <!-- Consulta 4 -->
-          <div class="card-consulta">
-            <div class="consulta-horario">
-              <strong>14:00</strong>
-              <span>Ontem</span>
-            </div>
-            <div class="consulta-info">
-              <h4>Lucas Fernandes</h4>
-              <p><i class="fa-solid fa-user-doctor"></i> Dra. Ana Souza - Cardiologia</p>
-            </div>
-            <div class="consulta-status">
-              <span class="tag inativo"><i class="fa-solid fa-xmark"></i> Cancelada</span>
-            </div>
-          </div>
-
         </div>
       </div>
     </div>
   </main>
-
 </body>
 </html>
