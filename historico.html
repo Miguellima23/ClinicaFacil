@@ -20,8 +20,14 @@
         <div class="logo-texto"><strong>Clínica Fácil</strong><span>Saúde e Bem-estar</span></div>
       </a>
       <div class="usuario">
-        <div class="usuario-info"><i class="fa-solid fa-circle-user"></i><div><strong>Olá, Usuário</strong><span>Administrador</span></div></div>
-        <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div>
+            <strong id="nomeUsuario">Carregando...</strong>
+            <span id="perfilUsuario"></span>
+          </div>
+        </div>
+        <a href="#" id="btnSair" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
@@ -34,7 +40,8 @@
   </div>
 
   <main class="container">
-    <div class="aviso-restrito">
+    <!-- Bloco exibido apenas para perfil Recepcionista -->
+    <div id="blocoAcessoRestrito" class="aviso-restrito" style="display: none;">
       <div class="aviso-icone">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
@@ -45,7 +52,42 @@
         <a href="index.html" class="btn-secundario"><i class="fa-solid fa-arrow-left"></i> Voltar para o Início</a>
       </div>
     </div>
+
+    <!-- Bloco exibido para Administrador e Médico -->
+    <div id="blocoHistoricoConteudo" style="display: none; margin-bottom: 60px;">
+      <div class="barra-pesquisa" style="margin-bottom: 20px;">
+        <input type="text" id="inputBuscaHistorico" placeholder="Buscar por paciente, médico ou motivo...">
+        <button type="button" id="btnBuscaHistorico"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;" id="filtrosStatusHistorico">
+        <button type="button" class="btn-primario" data-status="todos">Todos</button>
+        <button type="button" class="btn-secundario" data-status="realizada">Realizadas</button>
+        <button type="button" class="btn-secundario" data-status="cancelada">Canceladas</button>
+        <button type="button" class="btn-secundario" data-status="agendada">Agendadas</button>
+      </div>
+
+      <div class="tabela-container">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Data / Hora</th>
+              <th>Paciente</th>
+              <th>Médico</th>
+              <th>Motivo / Observações</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaHistoricoBody">
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 24px;">Carregando histórico...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </main>
 
+  <script type="module" src="js/historico.js"></script>
 </body>
 </html>
