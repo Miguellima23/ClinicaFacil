@@ -1,134 +1,209 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clínica Fácil - Médicos</title>
-  
+
   <link rel="stylesheet" href="css/estilo.css" />
   <link rel="stylesheet" href="css/formularios.css" />
   <link rel="stylesheet" href="css/responsivo.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath fill='%23ffffff' d='M27 16h10v11h11v10H37v11H27V37H16V27h11z'/%3E%3C/svg%3E">
 </head>
+
 <body>
 
   <header class="topo">
     <div class="container topo-flex">
+
       <a href="index.html" class="logo">
-        <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
+        <div class="logo-icone">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
         <div class="logo-texto">
           <strong>Clínica Fácil</strong>
           <span>Saúde e Bem-estar</span>
         </div>
       </a>
+
       <div class="usuario">
         <div class="usuario-info">
           <i class="fa-solid fa-circle-user"></i>
-          <div><strong>Olá, Usuário</strong><span>Administrador</span></div>
+
+          <div>
+            <strong id="nomeUsuario">Carregando...</strong>
+            <span id="perfilUsuario">Verificando perfil...</span>
+          </div>
         </div>
-        <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+
+        <button
+          type="button"
+          id="btnSair"
+          class="btn-sair"
+          title="Sair"
+          aria-label="Encerrar sessão">
+
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
       </div>
+
     </div>
   </header>
+
 
   <div class="pagina-header">
     <div class="container">
       <h1><i class="fa-solid fa-user-doctor"></i> Médicos</h1>
-      <p>Gerencie os médicos, CRM e especialidades da clínica.</p>
+      <p>Consulte e gerencie os médicos e especialidades da clínica.</p>
     </div>
   </div>
 
+
   <main class="container">
+
+    <!-- INDICADORES -->
     <section class="dashboard-cards">
+
       <div class="card-resumo">
-        <div class="icone-resumo azul"><i class="fa-solid fa-user-doctor"></i></div>
-        <div><h3>—</h3><p>Total de Médicos</p></div>
+        <div class="icone-resumo azul">
+          <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <div>
+          <h3 id="totalMedicos">—</h3>
+          <p>Total de Médicos</p>
+        </div>
       </div>
+
+
       <div class="card-resumo">
-        <div class="icone-resumo verde"><i class="fa-solid fa-stethoscope"></i></div>
-        <div><h3>—</h3><p>Clínicos Gerais</p></div>
+        <div class="icone-resumo verde">
+          <i class="fa-solid fa-stethoscope"></i>
+        </div>
+
+        <div>
+          <h3 id="totalClinicos">—</h3>
+          <p>Clínicos Gerais</p>
+        </div>
       </div>
+
+
       <div class="card-resumo">
-        <div class="icone-resumo vermelho"><i class="fa-solid fa-heart-pulse"></i></div>
-        <div><h3>—</h3><p>Cardiologistas</p></div>
+        <div class="icone-resumo vermelho">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+
+        <div>
+          <h3 id="totalCardiologistas">—</h3>
+          <p>Cardiologistas</p>
+        </div>
       </div>
+
     </section>
 
+
     <div class="layout-pagina">
+
+      <!-- BARRA LATERAL -->
       <aside class="sidebar">
-        <a href="form_medico.html" class="btn-primario"><i class="fa-solid fa-plus"></i> Cadastrar Médico</a>
+
+        <a
+          href="form_medico.html"
+          id="btnCadastrarMedico"
+          class="btn-primario">
+
+          <i class="fa-solid fa-plus"></i>
+          Cadastrar Médico
+        </a>
+
+
         <div class="filtro-rapido">
-          <h4><i class="fa-solid fa-filter"></i> Filtrar por Especialidade</h4>
-          <ul class="lista-filtros">
-            <li class="ativo">Todas</li>
-            <li>Clínica Geral</li>
-            <li>Cardiologia</li>
-            <li>Pediatria</li>
-            <li>Dermatologia</li>
+
+          <h4>
+            <i class="fa-solid fa-filter"></i>
+            Filtrar por Especialidade
+          </h4>
+
+          <ul class="lista-filtros" id="listaFiltros">
+            <li class="ativo" data-especialidade="">Todas</li>
           </ul>
+
         </div>
+
       </aside>
 
+
+      <!-- CONTEÚDO PRINCIPAL -->
       <div class="conteudo-principal">
-        <div class="barra-pesquisa">
-          <input type="text" placeholder="Buscar médico por nome ou CRM...">
-          <button><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+
+        <form class="barra-pesquisa" id="formPesquisa">
+
+          <input
+            type="text"
+            id="campoPesquisa"
+            placeholder="Buscar médico por nome ou CRM..."
+            aria-label="Buscar médico por nome ou CRM">
+
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Buscar
+          </button>
+
+        </form>
+
+
+        <!-- TABELA -->
+        <div class="tabela-container">
+
+          <table class="tabela tabela-moderna">
+
+            <thead>
+              <tr>
+                <th>Médico</th>
+                <th>CRM</th>
+                <th>Especialidade</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabelaMedicos">
+
+              <tr>
+                <td colspan="4">Carregando médicos...</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
         </div>
 
-        <div class="tabela-container">
-          <table class="tabela tabela-moderna">
-            <thead>
-              <tr><th>Médico</th><th>CRM</th><th>Especialidade</th><th>Ações</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <div class="info-usuario">
-                    <div class="avatar"><i class="fa-solid fa-user-doctor"></i></div>
-                    <div><strong>Dra. Carla Mendes</strong><span>carla@clinica.com</span></div>
-                  </div>
-                </td>
-                <td>TESTE001-CE</td>
-                <td><span class="tag-especialidade">Cardiologia</span></td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn-acao editar"><i class="fa-solid fa-pen"></i></button>
-                    <button class="btn-acao excluir"><i class="fa-solid fa-trash"></i></button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <div class="info-usuario">
-                    <div class="avatar"><i class="fa-solid fa-user-doctor"></i></div>
-                    <div><strong>Dr. Roberto Almeida</strong><span>roberto@clinica.com</span></div>
-                  </div>
-                </td>
-                <td>TESTE002-CE</td>
-                <td><span class="tag-especialidade">Pediatria</span></td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn-acao editar"><i class="fa-solid fa-pen"></i></button>
-                    <button class="btn-acao excluir"><i class="fa-solid fa-trash"></i></button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        
+
+        <!-- PAGINAÇÃO -->
         <div class="paginacao">
-          <span>Mostrando 1-2 de 5 médicos</span>
-          <div class="botoes-paginacao">
-            <button><i class="fa-solid fa-chevron-left"></i></button>
-            <button class="ativo">1</button>
-            <button>2</button>
-            <button><i class="fa-solid fa-chevron-right"></i></button>
+
+          <span id="textoPaginacao">
+            Carregando registros...
+          </span>
+
+          <div
+            class="botoes-paginacao"
+            id="botoesPaginacao">
           </div>
+
         </div>
+
       </div>
+
     </div>
+
   </main>
+
+
+  <script type="module" src="./js/medicos.js"></script>
+
 </body>
 </html>

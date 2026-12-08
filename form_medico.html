@@ -1,103 +1,219 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clínica Fácil - Cadastrar Médico</title>
-  
+  <title>Clínica Fácil - Cadastro de Médico</title>
+
   <link rel="stylesheet" href="css/estilo.css" />
   <link rel="stylesheet" href="css/formularios.css" />
   <link rel="stylesheet" href="css/responsivo.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath fill='%23ffffff' d='M27 16h10v11h11v10H37v11H27V37H16V27h11z'/%3E%3C/svg%3E">
 </head>
+
 <body>
 
-  <!-- CABEÇALHO CORRIGIDO -->
   <header class="topo">
+
     <div class="container topo-flex">
-      
-      <!-- Logo alinhada a esquerda -->
+
       <a href="index.html" class="logo">
-        <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
+
+        <div class="logo-icone">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
         <div class="logo-texto">
           <strong>Clínica Fácil</strong>
           <span>Saúde e Bem-estar</span>
         </div>
+
       </a>
 
-      <!-- Usuário alinhado a direita -->
+
       <div class="usuario">
+
         <div class="usuario-info">
+
           <i class="fa-solid fa-circle-user"></i>
+
           <div>
-            <strong>Olá, Usuário</strong>
-            <span>Administrador</span>
+            <strong id="nomeUsuario">Carregando...</strong>
+            <span id="perfilUsuario">Verificando perfil...</span>
           </div>
+
         </div>
-        <a href="login.html" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+
+        <button
+          type="button"
+          id="btnSair"
+          class="btn-sair"
+          title="Sair"
+          aria-label="Encerrar sessão">
+
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+        </button>
+
       </div>
-      
+
     </div>
+
   </header>
 
+
   <div class="pagina-header">
+
     <div class="container">
-      <h1><i class="fa-solid fa-user-doctor"></i> Novo Médico</h1>
-      <p>Preencha os dados abaixo para cadastrar um novo médico.</p>
+
+      <h1 id="tituloFormulario">
+        <i class="fa-solid fa-user-doctor"></i>
+        Novo Médico
+      </h1>
+
+      <p id="descricaoFormulario">
+        Preencha os dados abaixo para cadastrar um novo médico.
+      </p>
+
     </div>
+
   </div>
 
+
   <main class="container">
-    <div class="tabela-container" style="padding: 30px; max-width: 800px; margin: 0 auto 60px auto;">
-      
-      <!-- Formulário estruturado -->
-      <form action="medicos.html" method="GET">
-        
+
+    <div
+      class="tabela-container"
+      style="padding: 30px; max-width: 800px; margin: 0 auto 60px auto;">
+
+      <form id="formMedico">
+
         <div class="form-group">
-          <label>Nome Completo</label>
-          <input type="text" name="nome" class="form-control" placeholder="Ex: Dr. Carlos Mendes" required>
+
+          <label for="nome">Nome Completo</label>
+
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            class="form-control"
+            maxlength="120"
+            placeholder="Ex: Dr. Carlos Mendes"
+            required>
+
         </div>
 
-        <div class="form-grid">
-          <div class="form-group">
-            <label>CRM</label>
-            <input type="text" name="crm" class="form-control" placeholder="Ex: 12345" required>
-          </div>
-          <div class="form-group">
-            <label>UF</label>
-            <!-- O banco exige 2 letras maiúsculas -->
-            <input type="text" name="uf" class="form-control" maxlength="2" placeholder="Ex: CE" style="text-transform: uppercase;" required>
-          </div>
-        </div>
 
         <div class="form-grid">
+
           <div class="form-group">
-            <label>Especialidade</label>
-            <!-- Os valores do select devem bater com os IDs do banco de dados -->
-            <select name="especialidade_id" class="form-control" required>
-              <option value="">Selecione...</option>
-              <option value="1">Cardiologia</option>
-              <option value="2">Pediatria</option>
-              <option value="3">Dermatologia</option>
-              <option value="4">Ortopedia</option>
-              <option value="5">Clinica Geral</option>
+
+            <label for="crm">CRM</label>
+
+            <input
+              type="text"
+              id="crm"
+              name="crm"
+              class="form-control"
+              maxlength="20"
+              placeholder="Ex: 12345"
+              required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="uf">UF</label>
+
+            <input
+              type="text"
+              id="uf"
+              name="uf"
+              class="form-control"
+              maxlength="2"
+              placeholder="Ex: CE"
+              style="text-transform: uppercase;"
+              required>
+
+          </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group">
+
+            <label for="especialidade_id">Especialidade</label>
+
+            <select
+              id="especialidade_id"
+              name="especialidade_id"
+              class="form-control"
+              required>
+
+              <option value="">Carregando especialidades...</option>
+
             </select>
+
           </div>
+
+
           <div class="form-group">
-            <label>Telefone</label>
-            <input type="tel" name="telefone" class="form-control" placeholder="(88) 90000-0000" required>
+
+            <label for="telefone">Telefone</label>
+
+            <input
+              type="tel"
+              id="telefone"
+              name="telefone"
+              class="form-control"
+              maxlength="20"
+              placeholder="(88) 90000-0000"
+              required>
+
           </div>
+
         </div>
+
+
+        <p
+          id="mensagemFormulario"
+          role="status"
+          aria-live="polite">
+        </p>
+
 
         <div class="form-actions">
-          <a href="medicos.html" class="btn-secundario">Cancelar</a>
-          <button type="submit" class="btn-primario">Salvar Médico</button>
+
+          <a href="medicos.html" class="btn-secundario">
+            Cancelar
+          </a>
+
+          <button
+            type="submit"
+            id="btnSalvarMedico"
+            class="btn-primario">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+            Salvar Médico
+
+          </button>
+
         </div>
 
       </form>
+
     </div>
+
   </main>
+
+
+  <script type="module" src="./js/medicos.js"></script>
 
 </body>
 </html>
