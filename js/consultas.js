@@ -1,4 +1,5 @@
 import { supabase } from './supabase.js';
+import { exigirAutenticacao, sair } from './autenticacao.js';
 
 // Valida os dados antes de agendar a consulta
 function validarConsulta({ paciente_id, medico_id, data_hora }) {
@@ -101,6 +102,45 @@ function normalizarTexto(texto) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
+}
+
+// Formata o nome do perfil para exibição (ex.: "admin" -> "Administrador")
+function formatarPerfil(perfil) {
+  const p = normalizarTexto(perfil);
+  if (p === 'admin' || p === 'administrador') return 'Administrador';
+  if (p === 'medico') return 'Médico';
+  if (p === 'recepcionista') return 'Recepcionista';
+  if (!perfil) return '';
+  return perfil.charAt(0).toUpperCase() + perfil.slice(1);
+}
+
+// Configura o cabeçalho com usuário logado e ação real de logout
+async function configurarCabecalhoUsuario() {
+  const usuario = await exigirAutenticacao();
+  if (!usuario) return null;
+
+  const nomeEl = document.querySelector('#nomeUsuario') || document.querySelector('.usuario-info strong');
+  const perfilEl = document.querySelector('#perfilUsuario') || document.querySelector('.usuario-info span');
+  const btnSair = document.querySelector('#btnSair') || document.querySelector('.btn-sair');
+
+  if (nomeEl) {
+    nomeEl.textContent = `Olá, ${usuario.nome}`;
+  }
+
+  if (perfilEl) {
+    perfilEl.textContent = formatarPerfil(usuario.perfil);
+  }
+
+  if (btnSair) {
+    btnSair.setAttribute('title', 'Sair');
+    btnSair.setAttribute('aria-label', 'Sair');
+    btnSair.addEventListener('click', async (e) => {
+      e.preventDefault();
+      await sair();
+    });
+  }
+
+  return usuario;
 }
 
 // Formata data e hora no padrão da timeline
@@ -214,8 +254,11 @@ function renderizarConsultasDoBanco(consultas, containerLista) {
   });
 }
 
-// Inicializa indicadores, filtros e lista da página consultas.html
+// Inicializa sessão, indicadores, filtros e lista da página consultas.html
 export async function iniciarPaginaConsultas() {
+  const usuario = await configurarCabecalhoUsuario();
+  if (!usuario) return;
+
   const containerLista = document.querySelector('.lista-consultas');
   if (!containerLista) return;
 
@@ -226,13 +269,11 @@ export async function iniciarPaginaConsultas() {
 
   let filtroStatus = 'todas';
 
-  // Tenta carregar do Supabase; se ainda não houver conexão/dados, mantém os cards existentes na tela
   const consultasBanco = await listarConsultas();
   if (consultasBanco.length > 0) {
     renderizarConsultasDoBanco(consultasBanco, containerLista);
   }
 
-  // Preenche os quadradinhos lá em cima com o total de cada status
   atualizarIndicadores(containerLista);
 
   function aplicarFiltros() {
