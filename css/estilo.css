@@ -142,3 +142,10 @@ body {
 }
 
 .rodape i { color: var(--azul-escuro); }
+
+/* ===== CONTROLE DE VISIBILIDADE ===== */
+
+/* Oculta elementos marcados como hidden pelo JavaScript */
+[hidden] {
+    display: none !important;
+}

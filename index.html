@@ -1,142 +1,402 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clínica Fácil - Início</title>
-  
-  <link rel="stylesheet" href="css/estilo.css" />
-  <link rel="stylesheet" href="css/home.css" />
-  <link rel="stylesheet" href="css/responsivo.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Clínica Fácil - Início</title>
+
+    <!-- Arquivos CSS -->
+    <link rel="stylesheet" href="css/estilo.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/responsivo.css" />
+
+    <!-- Ícones do FontAwesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
 </head>
+
 <body>
 
-  <!-- CABEÇALHO PADRÃO -->
-  <header class="topo">
-    <div class="container topo-flex">
-      
-      <!-- Logo clicável que volta para o Início -->
-      <a href="index.html" class="logo">
-        <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
-        <div class="logo-texto">
-          <strong>Clínica Fácil</strong>
-          <span>Saúde e Bem-estar</span>
-        </div>
-      </a>
+    <!-- ==================================================
+         CABEÇALHO PADRÃO
+         Logo e informações do usuário autenticado
+    =================================================== -->
 
-      <!-- Área do Usuário -->
-      <div class="usuario">
-        <div class="usuario-info">
-          <i class="fa-solid fa-circle-user"></i>
-          <div>
-            <strong>Olá, Usuário</strong>
-            <span>Administrador</span>
-          </div>
-        </div>
-        <a href="login.html" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
-      </div>
-      
-    </div>
-  </header>
+    <header class="topo">
 
-  <!-- BANNER DE BOAS-VINDAS -->
-  <section class="banner">
-    <div class="container">
-      <div class="banner-texto">
-        <h1>Bem-vindo ao sistema da<br><span>Clínica Fácil</span></h1>
-        <p>Cuidando de pessoas, construindo vidas.</p>
-        <div class="linha-decorativa"></div>
-      </div>
-      <div class="banner-imagem"><i class="fa-solid fa-house-medical"></i></div>
-    </div>
-  </section>
+        <div class="container topo-flex">
 
-  <main class="container">
-    
-    <!-- CARDS DE INDICADORES (Dados virão da View vw_dashboard_resumo) -->
-    <section class="indicadores">
-      <div class="card-indicador">
-        <div class="icone-indicador"><i class="fa-solid fa-users"></i></div>
-        <div class="texto-indicador">
-          <h2 class="dado-dinamico">—</h2>
-          <p>Pacientes Cadastrados</p>
-        </div>
-      </div>
-      <div class="card-indicador">
-        <div class="icone-indicador"><i class="fa-solid fa-user-doctor"></i></div>
-        <div class="texto-indicador">
-          <h2 class="dado-dinamico">—</h2>
-          <p>Médicos Cadastrados</p>
-        </div>
-      </div>
-      <div class="card-indicador">
-        <div class="icone-indicador"><i class="fa-solid fa-calendar-check"></i></div>
-        <div class="texto-indicador">
-          <h2 class="dado-dinamico">—</h2>
-          <p>Consultas do Dia</p>
-        </div>
-      </div>
-    </section>
+            <!-- Logo clicável -->
+            <a href="index.html" class="logo">
 
-    <!-- MENU DE NAVEGAÇÃO EM GRADE -->
-    <section class="menu-grade">
-      
-      <a href="pacientes.html" class="bloco-menu">
-        <div class="bloco-icone"><i class="fa-solid fa-users"></i></div>
-        <div class="bloco-texto">
-          <h3>Pacientes</h3>
-          <p>Gerenciar pacientes</p>
-        </div>
-        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
-      </a>
+                <div class="logo-icone">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
 
-      <a href="medicos.html" class="bloco-menu">
-        <div class="bloco-icone"><i class="fa-solid fa-user-doctor"></i></div>
-        <div class="bloco-texto">
-          <h3>Médicos</h3>
-          <p>Gerenciar médicos</p>
-        </div>
-        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
-      </a>
+                <div class="logo-texto">
+                    <strong>Clínica Fácil</strong>
+                    <span>Saúde e Bem-estar</span>
+                </div>
 
-      <a href="consultas.html" class="bloco-menu">
-        <div class="bloco-icone"><i class="fa-solid fa-calendar-days"></i></div>
-        <div class="bloco-texto">
-          <h3>Consultas</h3>
-          <p>Agendar e cancelar</p>
-        </div>
-        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
-      </a>
+            </a>
 
-      <a href="historico.html" class="bloco-menu">
-        <div class="bloco-icone"><i class="fa-solid fa-clipboard-list"></i></div>
-        <div class="bloco-texto">
-          <h3>Histórico</h3>
-          <p>Consultar atendimentos</p>
-        </div>
-        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
-      </a>
 
-      <a href="relatorios.html" class="bloco-menu">
-        <div class="bloco-icone"><i class="fa-solid fa-chart-line"></i></div>
-        <div class="bloco-texto">
-          <h3>Relatórios</h3>
-          <p>Visualizar indicadores</p>
+            <!-- Área do usuário -->
+            <div class="usuario">
+
+                <div class="usuario-info">
+
+                    <i class="fa-solid fa-circle-user"></i>
+
+                    <div>
+
+                        <!-- Nome preenchido pelo JavaScript -->
+                        <strong id="nomeUsuario">
+                            Carregando...
+                        </strong>
+
+                        <!-- Perfil preenchido pelo JavaScript -->
+                        <span id="perfilUsuario">
+                            Verificando perfil...
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Botão para encerrar a sessão -->
+                <button
+                    type="button"
+                    id="btnSair"
+                    class="btn-sair"
+                    title="Sair"
+                    aria-label="Sair do sistema"
+                >
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+
+            </div>
+
         </div>
-        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
-      </a>
+
+    </header>
+
+
+    <!-- ==================================================
+         BANNER DE BOAS-VINDAS
+    =================================================== -->
+
+    <section class="banner">
+
+        <div class="container">
+
+            <div class="banner-texto">
+
+                <h1>
+                    Bem-vindo ao sistema da
+                    <br>
+                    <span>Clínica Fácil</span>
+                </h1>
+
+                <p>
+                    Cuidando de pessoas, construindo vidas.
+                </p>
+
+                <div class="linha-decorativa"></div>
+
+            </div>
+
+
+            <div class="banner-imagem">
+                <i class="fa-solid fa-house-medical"></i>
+            </div>
+
+        </div>
 
     </section>
-  </main>
 
-  <!-- RODAPÉ -->
-  <footer class="rodape">
-    <div class="container">
-      <p><i class="fa-solid fa-heart-pulse"></i> Nossa missão é cuidar de você!</p>
-      <p>Clínica Fácil © 2026</p>
-    </div>
-  </footer>
+
+    <!-- ==================================================
+         CONTEÚDO PRINCIPAL
+    =================================================== -->
+
+    <main class="container">
+
+
+        <!-- ==================================================
+             CARDS DE INDICADORES
+             Dados serão carregados pela View
+             vw_dashboard_resumo
+        =================================================== -->
+
+        <section class="indicadores">
+
+
+            <!-- Total de pacientes -->
+            <div class="card-indicador">
+
+                <div class="icone-indicador">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="texto-indicador">
+
+                    <h2
+                        class="dado-dinamico"
+                        id="totalPacientes"
+                    >
+                        —
+                    </h2>
+
+                    <p>Pacientes Cadastrados</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Total de médicos -->
+            <div class="card-indicador">
+
+                <div class="icone-indicador">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <div class="texto-indicador">
+
+                    <h2
+                        class="dado-dinamico"
+                        id="totalMedicos"
+                    >
+                        —
+                    </h2>
+
+                    <p>Médicos Cadastrados</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Consultas do dia -->
+            <div class="card-indicador">
+
+                <div class="icone-indicador">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div class="texto-indicador">
+
+                    <h2
+                        class="dado-dinamico"
+                        id="consultasHoje"
+                    >
+                        —
+                    </h2>
+
+                    <p>Consultas do Dia</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             MENU DE NAVEGAÇÃO
+             Os perfis controlam quais links serão exibidos
+        =================================================== -->
+
+        <section class="menu-grade">
+
+
+            <!-- PACIENTES
+                 Administrador e recepcionista -->
+
+            <a
+                href="pacientes.html"
+                class="bloco-menu"
+                data-perfis="administrador,recepcionista"
+                hidden
+            >
+
+                <div class="bloco-icone">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="bloco-texto">
+
+                    <h3>Pacientes</h3>
+
+                    <p>Gerenciar pacientes</p>
+
+                </div>
+
+                <div class="bloco-seta">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- MÉDICOS
+                 Administrador e recepcionista -->
+
+            <a
+                href="medicos.html"
+                class="bloco-menu"
+                data-perfis="administrador,recepcionista"
+                hidden
+            >
+
+                <div class="bloco-icone">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <div class="bloco-texto">
+
+                    <h3>Médicos</h3>
+
+                    <p>Gerenciar médicos</p>
+
+                </div>
+
+                <div class="bloco-seta">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- CONSULTAS
+                 Administrador, recepcionista e médico -->
+
+            <a
+                href="consultas.html"
+                class="bloco-menu"
+                data-perfis="administrador,recepcionista,medico"
+                hidden
+            >
+
+                <div class="bloco-icone">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+
+                <div class="bloco-texto">
+
+                    <h3>Consultas</h3>
+
+                    <p>Agendar e cancelar</p>
+
+                </div>
+
+                <div class="bloco-seta">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- HISTÓRICO
+                 Administrador e médico -->
+
+            <a
+                href="historico.html"
+                class="bloco-menu"
+                data-perfis="administrador,medico"
+                hidden
+            >
+
+                <div class="bloco-icone">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+
+                <div class="bloco-texto">
+
+                    <h3>Histórico</h3>
+
+                    <p>Consultar atendimentos</p>
+
+                </div>
+
+                <div class="bloco-seta">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+            </a>
+
+
+            <!-- RELATÓRIOS
+                 Administrador e recepcionista -->
+
+            <a
+                href="relatorios.html"
+                class="bloco-menu"
+                data-perfis="administrador,recepcionista"
+                hidden
+            >
+
+                <div class="bloco-icone">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div class="bloco-texto">
+
+                    <h3>Relatórios</h3>
+
+                    <p>Visualizar indicadores</p>
+
+                </div>
+
+                <div class="bloco-seta">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+            </a>
+
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+
+        <div class="container">
+
+            <p>
+                <i class="fa-solid fa-heart-pulse"></i>
+                Nossa missão é cuidar de você!
+            </p>
+
+            <p>
+                Clínica Fácil © 2026
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==================================================
+         JAVASCRIPT DA PÁGINA INICIAL
+         Responsável por:
+         - Verificar autenticação
+         - Exibir nome e perfil
+         - Configurar os menus
+         - Realizar logout
+         - Carregar indicadores futuramente
+    =================================================== -->
+
+    <script type="module" src="./js/home.js"></script>
 
 </body>
+
 </html>

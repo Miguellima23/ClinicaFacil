@@ -14,45 +14,57 @@ export async function entrar(email, senha) {
         };
     }
 
-    // Autentica o usuario no Supabase Auth
-    const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password: senha
-    });
+    try {
 
-    if (error) {
-        console.error('Erro ao fazer login:', error.message);
+        // Autentica o usuário pelo Supabase Auth
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: email.trim(),
+            password: senha
+        });
+
+        if (error) {
+            console.error('Erro ao fazer login:', error.message);
+
+            return {
+                ok: false,
+                mensagem: 'E-mail ou senha inválidos.'
+            };
+        }
+
+        // Consulta o perfil vinculado ao UUID autenticado
+        const perfil = await obterPerfilUsuario(data.user.id);
+
+        // Impede o acesso de usuários sem perfil cadastrado
+        if (!perfil) {
+
+            await supabase.auth.signOut();
+
+            return {
+                ok: false,
+                mensagem: 'Usuário sem perfil cadastrado. Procure o administrador.'
+            };
+        }
+
+        return {
+            ok: true,
+            user: data.user,
+            perfil: perfil
+        };
+
+    } catch (erro) {
+
+        console.error('Erro inesperado no login:', erro);
 
         return {
             ok: false,
-            mensagem: 'E-mail ou senha inválidos.'
+            mensagem: 'Não foi possível realizar o login. Tente novamente.'
         };
     }
-
-    // Busca o perfil correspondente ao UUID autenticado
-    const perfil = await obterPerfilUsuario(data.user.id);
-
-    // Impede acesso de usuarios sem perfil cadastrado
-    if (!perfil) {
-
-        await supabase.auth.signOut();
-
-        return {
-            ok: false,
-            mensagem: 'Usuário sem perfil cadastrado. Procure o administrador.'
-        };
-    }
-
-    return {
-        ok: true,
-        user: data.user,
-        perfil: perfil
-    };
 }
 
 
 // ==================================================
-// 2. ENCERRAR SESSAO
+// 2. ENCERRAR SESSÃO
 // ==================================================
 
 export async function sair() {
@@ -64,19 +76,19 @@ export async function sair() {
         return false;
     }
 
-    window.location.href = 'login.html';
+    window.location.replace('login.html');
 
     return true;
 }
 
 
 // ==================================================
-// 3. OBTER USUARIO AUTENTICADO
+// 3. OBTER USUÁRIO AUTENTICADO
 // ==================================================
 
 export async function obterUsuarioAtual() {
 
-    // getUser consulta o servidor Auth para validar o usuario
+    // getUser valida o usuário no servidor de autenticação
     const { data, error } = await supabase.auth.getUser();
 
     if (error || !data?.user) {
@@ -88,7 +100,7 @@ export async function obterUsuarioAtual() {
 
 
 // ==================================================
-// 4. OBTER PERFIL DO USUARIO
+// 4. OBTER PERFIL DO USUÁRIO
 // ==================================================
 
 export async function obterPerfilUsuario(userId) {
@@ -104,7 +116,9 @@ export async function obterPerfilUsuario(userId) {
         .single();
 
     if (error) {
+
         console.error('Erro ao buscar perfil:', error.message);
+
         return null;
     }
 
@@ -113,28 +127,30 @@ export async function obterPerfilUsuario(userId) {
 
 
 // ==================================================
-// 5. VALIDAR SESSAO E PERFIL
+// 5. VALIDAR SESSÃO E PERFIL
 // ==================================================
 
 export async function exigirAutenticacao() {
 
     const usuario = await obterUsuarioAtual();
 
-    // Sem usuario autenticado, retorna para o login
+    // Sem usuário autenticado, retorna para o login
     if (!usuario) {
-        window.location.href = 'login.html';
+
+        window.location.replace('login.html');
+
         return null;
     }
 
-    // Busca o perfil cadastrado no banco
+    // Consulta o perfil cadastrado no banco
     const perfil = await obterPerfilUsuario(usuario.id);
 
     if (!perfil) {
 
-        // Encerra a sessao se o perfil nao existir
+        // Encerra a sessão se o perfil não existir
         await supabase.auth.signOut();
 
-        window.location.href = 'login.html';
+        window.location.replace('login.html');
 
         return null;
     }
@@ -149,16 +165,20 @@ export async function exigirAutenticacao() {
 
 
 // ==================================================
-// 6. VERIFICAR PERMISSAO DE NAVEGACAO
+// 6. VERIFICAR PERMISSÃO DE NAVEGAÇÃO
 // ==================================================
 
 export function exigirPerfil(usuario, perfisPermitidos) {
 
-    if (!usuario || !perfisPermitidos.includes(usuario.perfil)) {
+    if (
+        !usuario ||
+        !Array.isArray(perfisPermitidos) ||
+        !perfisPermitidos.includes(usuario.perfil)
+    ) {
 
         alert('Você não possui permissão para acessar esta página.');
 
-        window.location.href = 'index.html';
+        window.location.replace('index.html');
 
         return false;
     }
@@ -175,21 +195,31 @@ export function configurarMenu(perfil) {
 
     const links = document.querySelectorAll('[data-perfis]');
 
+    // Normaliza o perfil recebido do banco
+    const perfilAtual = String(perfil || '')
+        .trim()
+        .toLowerCase();
+
     links.forEach((link) => {
 
-        const perfisPermitidos = link.dataset.perfis
+        const perfisPermitidos = (link.dataset.perfis || '')
             .split(',')
-            .map((item) => item.trim());
+            .map((item) => item.trim().toLowerCase())
+            .filter(Boolean);
 
-        // Exibe somente os links permitidos para o perfil
-        link.hidden = !perfisPermitidos.includes(perfil);
+        // Exibe somente os links permitidos
+        const permitido = perfisPermitidos.includes(perfilAtual);
+
+        link.hidden = !permitido;
+
+        // Mantém o estado de acessibilidade coerente
+        link.setAttribute('aria-hidden', String(!permitido));
 
     });
 }
 
-
 // ==================================================
-// 8. CONFIGURAR FORMULARIO DE LOGIN
+// 8. CONFIGURAR FORMULÁRIO DE LOGIN
 // ==================================================
 
 const formularioLogin = document.querySelector('#formLogin');
@@ -197,7 +227,10 @@ const formularioLogin = document.querySelector('#formLogin');
 if (formularioLogin) {
 
     const mensagemLogin = document.querySelector('#mensagemLogin');
-    const botaoLogin = formularioLogin.querySelector('button[type="submit"]');
+
+    const botaoLogin = formularioLogin.querySelector(
+        'button[type="submit"]'
+    );
 
     formularioLogin.addEventListener('submit', async (evento) => {
 
@@ -207,19 +240,26 @@ if (formularioLogin) {
         const senha = document.querySelector('#senha').value;
 
         botaoLogin.disabled = true;
+
         mensagemLogin.textContent = 'Verificando acesso...';
 
-        const resultado = await entrar(email, senha);
+        try {
 
-        botaoLogin.disabled = false;
+            const resultado = await entrar(email, senha);
 
-        if (resultado.ok) {
+            if (resultado.ok) {
 
-            window.location.href = 'index.html';
+                window.location.replace('index.html');
 
-        } else {
+            } else {
 
-            mensagemLogin.textContent = resultado.mensagem;
+                mensagemLogin.textContent = resultado.mensagem;
+
+            }
+
+        } finally {
+
+            botaoLogin.disabled = false;
 
         }
 
