@@ -36,6 +36,27 @@
 .lista-filtros li:hover { background: #f1f5f9; color: var(--azul-escuro); }
 .lista-filtros li.ativo { background: #eff6ff; color: var(--azul-escuro); font-weight: 600; }
 
+.lista-filtros-pacientes li { padding: 0; }
+.lista-filtros-pacientes li:hover { background: transparent; }
+.filtro-paciente {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto-secundario);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.filtro-paciente:hover,
+.filtro-paciente.ativo { background: #eff6ff; color: var(--azul-escuro); }
+.filtro-paciente.ativo { font-weight: 600; }
+.filtro-paciente:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
+
 /* ===== CARDS DE RESUMO (DASHBOARD) ===== */
 .dashboard-cards {
   display: grid;
