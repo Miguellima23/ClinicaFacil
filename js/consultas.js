@@ -134,6 +134,44 @@ function obterEstiloStatus(status) {
   return { classe: 'agendada', icone: 'fa-clock', rotulo: 'Agendada' };
 }
 
+// Atualiza os 3 indicadores no topo da página (Agendadas, Realizadas, Canceladas)
+function atualizarIndicadores(containerLista) {
+  const cardsResumo = document.querySelectorAll('.dashboard-cards .card-resumo');
+  if (!cardsResumo.length || !containerLista) return;
+
+  let agendadas = 0;
+  let realizadas = 0;
+  let canceladas = 0;
+
+  const cardsConsulta = containerLista.querySelectorAll('.card-consulta');
+  cardsConsulta.forEach((card) => {
+    const tag = card.querySelector('.consulta-status .tag');
+    const textoStatus = normalizarTexto(tag ? tag.textContent : '');
+
+    if (textoStatus.includes('realizad')) {
+      realizadas++;
+    } else if (textoStatus.includes('cancelad')) {
+      canceladas++;
+    } else if (textoStatus.includes('agendad')) {
+      agendadas++;
+    }
+  });
+
+  cardsResumo.forEach((cardResumo) => {
+    const label = normalizarTexto(cardResumo.querySelector('p')?.textContent);
+    const numeroEl = cardResumo.querySelector('h3');
+    if (!numeroEl) return;
+
+    if (label.includes('agendad')) {
+      numeroEl.textContent = String(agendadas);
+    } else if (label.includes('realizad')) {
+      numeroEl.textContent = String(realizadas);
+    } else if (label.includes('cancelad')) {
+      numeroEl.textContent = String(canceladas);
+    }
+  });
+}
+
 // Renderiza consultas vindas do Supabase na lista (.lista-consultas)
 function renderizarConsultasDoBanco(consultas, containerLista) {
   const cabecalho = containerLista.querySelector('.lista-header');
@@ -176,7 +214,7 @@ function renderizarConsultasDoBanco(consultas, containerLista) {
   });
 }
 
-// Inicializa os filtros e a lista da página consultas.html
+// Inicializa indicadores, filtros e lista da página consultas.html
 export async function iniciarPaginaConsultas() {
   const containerLista = document.querySelector('.lista-consultas');
   if (!containerLista) return;
@@ -193,6 +231,9 @@ export async function iniciarPaginaConsultas() {
   if (consultasBanco.length > 0) {
     renderizarConsultasDoBanco(consultasBanco, containerLista);
   }
+
+  // Preenche os quadradinhos lá em cima com o total de cada status
+  atualizarIndicadores(containerLista);
 
   function aplicarFiltros() {
     const termo = normalizarTexto(inputBusca ? inputBusca.value : '');
