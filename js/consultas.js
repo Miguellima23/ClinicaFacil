@@ -93,3 +93,185 @@ export async function atualizarStatusConsulta(consultaId, novoStatus) {
   alert(`Consulta marcada como "${novoStatus}".`);
   return { ok: true };
 }
+
+// Normaliza texto para facilitar comparação de status e busca
+function normalizarTexto(texto) {
+  return (texto || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+// Formata data e hora no padrão da timeline
+function formatarDataHora(dataHoraIso) {
+  if (!dataHoraIso) return { hora: '--:--', data: '--/--' };
+  const dt = new Date(dataHoraIso);
+  if (Number.isNaN(dt.getTime())) return { hora: '--:--', data: '--/--' };
+
+  const hora = dt.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+
+  const data = dt.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit'
+  });
+
+  return { hora, data };
+}
+
+// Retorna classe e ícone conforme o status da consulta
+function obterEstiloStatus(status) {
+  const limpo = normalizarTexto(status);
+  if (limpo.startsWith('realizad')) {
+    return { classe: 'realizada', icone: 'fa-check', rotulo: 'Realizada' };
+  }
+  if (limpo.startsWith('cancelad')) {
+    return { classe: 'cancelada', icone: 'fa-xmark', rotulo: 'Cancelada' };
+  }
+  return { classe: 'agendada', icone: 'fa-clock', rotulo: 'Agendada' };
+}
+
+// Renderiza consultas vindas do Supabase na lista (.lista-consultas)
+function renderizarConsultasDoBanco(consultas, containerLista) {
+  const cabecalho = containerLista.querySelector('.lista-header');
+  containerLista.innerHTML = '';
+  if (cabecalho) {
+    containerLista.appendChild(cabecalho);
+  }
+
+  if (!consultas.length) {
+    const vazio = document.createElement('p');
+    vazio.className = 'sem-resultados';
+    vazio.textContent = 'Nenhuma consulta encontrada.';
+    containerLista.appendChild(vazio);
+    return;
+  }
+
+  consultas.forEach((item) => {
+    const { hora, data } = formatarDataHora(item.data_hora);
+    const nomePaciente = item.pacientes?.nome || 'Paciente não informado';
+    const nomeMedico = item.medicos?.nome || 'Médico não informado';
+    const estilo = obterEstiloStatus(item.status);
+
+    const card = document.createElement('div');
+    card.className = 'card-consulta';
+    card.innerHTML = `
+      <div class="consulta-horario">
+        <strong>${hora}</strong>
+        <span>${data}</span>
+      </div>
+      <div class="consulta-info">
+        <h4>${nomePaciente}</h4>
+        <p><i class="fa-solid fa-user-doctor"></i> ${nomeMedico}</p>
+      </div>
+      <div class="consulta-status">
+        <span class="tag ${estilo.classe}"><i class="fa-solid ${estilo.icone}"></i> ${estilo.rotulo}</span>
+      </div>
+    `;
+
+    containerLista.appendChild(card);
+  });
+}
+
+// Inicializa os filtros e a lista da página consultas.html
+export async function iniciarPaginaConsultas() {
+  const containerLista = document.querySelector('.lista-consultas');
+  if (!containerLista) return;
+
+  const itensFiltro = document.querySelectorAll('.lista-filtros li');
+  const inputBusca = document.querySelector('.barra-pesquisa input');
+  const btnBusca = document.querySelector('.barra-pesquisa button');
+  const linkVerTodas = document.querySelector('.lista-header a');
+
+  let filtroStatus = 'todas';
+
+  // Tenta carregar do Supabase; se ainda não houver conexão/dados, mantém os cards existentes na tela
+  const consultasBanco = await listarConsultas();
+  if (consultasBanco.length > 0) {
+    renderizarConsultasDoBanco(consultasBanco, containerLista);
+  }
+
+  function aplicarFiltros() {
+    const termo = normalizarTexto(inputBusca ? inputBusca.value : '');
+    const cards = containerLista.querySelectorAll('.card-consulta');
+    let visiveis = 0;
+
+    cards.forEach((card) => {
+      const tag = card.querySelector('.consulta-status .tag');
+      const textoTag = normalizarTexto(tag ? tag.textContent : '');
+      const textoCard = normalizarTexto(card.textContent);
+
+      let bateStatus = true;
+      if (filtroStatus === 'agendadas') {
+        bateStatus = textoTag.includes('agendada');
+      } else if (filtroStatus === 'realizadas') {
+        bateStatus = textoTag.includes('realizada');
+      } else if (filtroStatus === 'canceladas') {
+        bateStatus = textoTag.includes('cancelada');
+      }
+
+      const bateBusca = !termo || textoCard.includes(termo);
+      const mostrar = bateStatus && bateBusca;
+
+      card.style.display = mostrar ? '' : 'none';
+      if (mostrar) visiveis++;
+    });
+
+    let msgVazio = containerLista.querySelector('.filtro-vazio-msg');
+    if (visiveis === 0) {
+      if (!msgVazio) {
+        msgVazio = document.createElement('p');
+        msgVazio.className = 'filtro-vazio-msg';
+        msgVazio.textContent = 'Nenhuma consulta corresponde ao filtro selecionado.';
+        containerLista.appendChild(msgVazio);
+      }
+      msgVazio.style.display = '';
+    } else if (msgVazio) {
+      msgVazio.style.display = 'none';
+    }
+  }
+
+  itensFiltro.forEach((li) => {
+    li.style.cursor = 'pointer';
+    li.addEventListener('click', () => {
+      itensFiltro.forEach((item) => item.classList.remove('ativo'));
+      li.classList.add('ativo');
+
+      const rotulo = normalizarTexto(li.textContent);
+      if (rotulo.startsWith('agendad')) filtroStatus = 'agendadas';
+      else if (rotulo.startsWith('realizad')) filtroStatus = 'realizadas';
+      else if (rotulo.startsWith('cancelad')) filtroStatus = 'canceladas';
+      else filtroStatus = 'todas';
+
+      aplicarFiltros();
+    });
+  });
+
+  if (inputBusca) {
+    inputBusca.addEventListener('input', aplicarFiltros);
+  }
+
+  if (btnBusca) {
+    btnBusca.addEventListener('click', (e) => {
+      e.preventDefault();
+      aplicarFiltros();
+    });
+  }
+
+  if (linkVerTodas) {
+    linkVerTodas.addEventListener('click', (e) => {
+      e.preventDefault();
+      filtroStatus = 'todas';
+      if (inputBusca) inputBusca.value = '';
+      itensFiltro.forEach((item, idx) => item.classList.toggle('ativo', idx === 0));
+      aplicarFiltros();
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  iniciarPaginaConsultas();
+});
