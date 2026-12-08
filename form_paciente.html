@@ -19,13 +19,7 @@
         <div class="logo-texto"><strong>Clínica Fácil</strong><span>Saúde e Bem-estar</span></div>
       </a>
       <div class="usuario">
-        <div class="usuario-info">
-          <i class="fa-solid fa-circle-user"></i>
-          <div>
-            <strong id="nomeUsuario">Carregando...</strong>
-            <span id="perfilUsuario"></span>
-          </div>
-        </div>
+        <div class="usuario-info"><i class="fa-solid fa-circle-user"></i><div><strong id="nomeUsuario">Carregando...</strong><span id="perfilUsuario"></span></div></div>
         <a href="#" id="btnSair" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
@@ -115,12 +109,10 @@
       const inputCpf = form?.querySelector('[name="cpf"]');
       const inputNascimento = form?.querySelector('[name="data_nascimento"]');
 
-      // Limita data de nascimento até hoje
       if (inputNascimento) {
         inputNascimento.max = new Date().toISOString().split('T')[0];
       }
 
-      // Garante que só entrem números no CPF enquanto digita
       if (inputCpf) {
         inputCpf.addEventListener('input', () => {
           inputCpf.value = inputCpf.value.replace(/\D/g, '').slice(0, 11);
