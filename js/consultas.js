@@ -91,7 +91,6 @@ export async function atualizarStatusConsulta(consultaId, novoStatus) {
     return { ok: false, error };
   }
 
-  alert(`Consulta marcada como "${novoStatus}".`);
   return { ok: true };
 }
 
@@ -213,7 +212,7 @@ function atualizarIndicadores(containerLista) {
 }
 
 // Renderiza consultas vindas do Supabase na lista (.lista-consultas)
-function renderizarConsultasDoBanco(consultas, containerLista) {
+function renderizarConsultasDoBanco(consultas, containerLista, onAlterarStatus) {
   const cabecalho = containerLista.querySelector('.lista-header');
   containerLista.innerHTML = '';
   if (cabecalho) {
@@ -233,9 +232,12 @@ function renderizarConsultasDoBanco(consultas, containerLista) {
     const nomePaciente = item.pacientes?.nome || 'Paciente não informado';
     const nomeMedico = item.medicos?.nome || 'Médico não informado';
     const estilo = obterEstiloStatus(item.status);
+    const jaRealizada = estilo.rotulo === 'Realizada';
+    const jaCancelada = estilo.rotulo === 'Cancelada';
 
     const card = document.createElement('div');
     card.className = 'card-consulta';
+    card.dataset.consultaId = String(item.id);
     card.innerHTML = `
       <div class="consulta-horario">
         <strong>${hora}</strong>
@@ -247,8 +249,46 @@ function renderizarConsultasDoBanco(consultas, containerLista) {
       </div>
       <div class="consulta-status">
         <span class="tag ${estilo.classe}"><i class="fa-solid ${estilo.icone}"></i> ${estilo.rotulo}</span>
+        <div class="consulta-acoes" style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
+          <button
+            type="button"
+            class="btn-status-realizada"
+            data-status="Realizada"
+            ${jaRealizada ? 'disabled' : ''}
+            style="padding: 5px 10px; border: none; border-radius: 6px; background: #16a34a; color: #fff; font-size: 12px; cursor: pointer; opacity: ${jaRealizada ? '0.45' : '1'};"
+          >
+            <i class="fa-solid fa-check"></i> Realizada
+          </button>
+          <button
+            type="button"
+            class="btn-status-cancelada"
+            data-status="Cancelada"
+            ${jaCancelada ? 'disabled' : ''}
+            style="padding: 5px 10px; border: none; border-radius: 6px; background: #dc2626; color: #fff; font-size: 12px; cursor: pointer; opacity: ${jaCancelada ? '0.45' : '1'};"
+          >
+            <i class="fa-solid fa-xmark"></i> Cancelada
+          </button>
+        </div>
       </div>
     `;
+
+    const botoesStatus = card.querySelectorAll('.consulta-acoes button');
+    botoesStatus.forEach((botao) => {
+      botao.addEventListener('click', async () => {
+        const novoStatus = botao.dataset.status;
+        if (!novoStatus || typeof onAlterarStatus !== 'function') return;
+
+        botoesStatus.forEach((b) => {
+          b.disabled = true;
+          b.style.opacity = '0.45';
+        });
+
+        const atualizou = await onAlterarStatus(item.id, novoStatus);
+        if (!atualizou) {
+          await onAlterarStatus(null, null);
+        }
+      });
+    });
 
     containerLista.appendChild(card);
   });
@@ -269,13 +309,6 @@ export async function iniciarPaginaConsultas() {
 
   let filtroStatus = 'todas';
 
-  const consultasBanco = await listarConsultas();
-  if (consultasBanco.length > 0) {
-    renderizarConsultasDoBanco(consultasBanco, containerLista);
-  }
-
-  atualizarIndicadores(containerLista);
-
   function aplicarFiltros() {
     const termo = normalizarTexto(inputBusca ? inputBusca.value : '');
     const cards = containerLista.querySelectorAll('.card-consulta');
@@ -284,7 +317,9 @@ export async function iniciarPaginaConsultas() {
     cards.forEach((card) => {
       const tag = card.querySelector('.consulta-status .tag');
       const textoTag = normalizarTexto(tag ? tag.textContent : '');
-      const textoCard = normalizarTexto(card.textContent);
+      const textoHorario = normalizarTexto(card.querySelector('.consulta-horario')?.textContent);
+      const textoInfo = normalizarTexto(card.querySelector('.consulta-info')?.textContent);
+      const textoBusca = `${textoHorario} ${textoInfo} ${textoTag}`.trim();
 
       let bateStatus = true;
       if (filtroStatus === 'agendadas') {
@@ -295,7 +330,7 @@ export async function iniciarPaginaConsultas() {
         bateStatus = textoTag.includes('cancelada');
       }
 
-      const bateBusca = !termo || textoCard.includes(termo);
+      const bateBusca = !termo || textoBusca.includes(termo);
       const mostrar = bateStatus && bateBusca;
 
       card.style.display = mostrar ? '' : 'none';
@@ -315,6 +350,29 @@ export async function iniciarPaginaConsultas() {
       msgVazio.style.display = 'none';
     }
   }
+
+  async function carregarERenderizar() {
+    const consultasBanco = await listarConsultas();
+    if (consultasBanco.length > 0) {
+      renderizarConsultasDoBanco(consultasBanco, containerLista, async (consultaId, novoStatus) => {
+        if (!consultaId || !novoStatus) {
+          await carregarERenderizar();
+          return false;
+        }
+
+        const resultado = await atualizarStatusConsulta(consultaId, novoStatus);
+        if (!resultado.ok) return false;
+
+        await carregarERenderizar();
+        return true;
+      });
+    }
+
+    atualizarIndicadores(containerLista);
+    aplicarFiltros();
+  }
+
+  await carregarERenderizar();
 
   itensFiltro.forEach((li) => {
     li.style.cursor = 'pointer';
