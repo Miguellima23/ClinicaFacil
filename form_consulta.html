@@ -28,11 +28,11 @@
         <div class="usuario-info">
           <i class="fa-solid fa-circle-user"></i>
           <div>
-            <strong>Olá, Usuário</strong>
-            <span>Administrador</span>
+            <strong id="nomeUsuario">Carregando...</strong>
+            <span id="perfilUsuario"></span>
           </div>
         </div>
-        <a href="login.html" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <a href="#" id="btnSair" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
@@ -49,7 +49,7 @@
     <div class="tabela-container" style="padding: 30px; max-width: 800px; margin: 0 auto 60px auto;">
       
       <!-- Formulário de Agendamento -->
-      <form action="consultas.html" method="GET">
+      <form id="formConsulta" action="consultas.html" method="GET">
         
         <div class="form-grid">
           <div class="form-group">
@@ -91,6 +91,101 @@
       </form>
     </div>
   </main>
+
+  <script type="module">
+    import { exigirAutenticacao, sair } from './js/autenticacao.js';
+    import { agendarConsulta } from './js/consultas.js';
+    import { supabase } from './js/supabase.js';
+
+    function formatarPerfil(perfil) {
+      const p = String(perfil || '').trim().toLowerCase();
+      if (p === 'admin' || p === 'administrador') return 'Administrador';
+      if (p === 'medico') return 'Médico';
+      if (p === 'recepcionista') return 'Recepcionista';
+      return perfil ? perfil.charAt(0).toUpperCase() + perfil.slice(1) : '';
+    }
+
+    async function inicializarTela() {
+      const usuario = await exigirAutenticacao();
+      if (!usuario) return;
+
+      const nomeEl = document.querySelector('#nomeUsuario');
+      const perfilEl = document.querySelector('#perfilUsuario');
+      const btnSair = document.querySelector('#btnSair');
+
+      if (nomeEl) nomeEl.textContent = `Olá, ${usuario.nome}`;
+      if (perfilEl) perfilEl.textContent = formatarPerfil(usuario.perfil);
+      if (btnSair) {
+        btnSair.setAttribute('title', 'Sair');
+        btnSair.addEventListener('click', async (e) => {
+          e.preventDefault();
+          await sair();
+        });
+      }
+
+      const selectPaciente = document.querySelector('select[name="paciente_id"]');
+      const selectMedico = document.querySelector('select[name="medico_id"]');
+      const form = document.querySelector('#formConsulta');
+
+      // Carrega TODOS os pacientes cadastrados no banco
+      if (selectPaciente) {
+        const { data: pacientes } = await supabase
+          .from('pacientes')
+          .select('id, nome')
+          .order('nome', { ascending: true });
+
+        if (pacientes && pacientes.length > 0) {
+          selectPaciente.innerHTML = '<option value="">Selecione o paciente...</option>';
+          pacientes.forEach((pac) => {
+            const opt = document.createElement('option');
+            opt.value = pac.id;
+            opt.textContent = pac.nome;
+            selectPaciente.appendChild(opt);
+          });
+        }
+      }
+
+      // Carrega TODOS os médicos cadastrados no banco
+      if (selectMedico) {
+        const { data: medicos } = await supabase
+          .from('medicos')
+          .select('id, nome, especialidades ( nome )')
+          .order('nome', { ascending: true });
+
+        if (medicos && medicos.length > 0) {
+          selectMedico.innerHTML = '<option value="">Selecione o médico...</option>';
+          medicos.forEach((med) => {
+            const opt = document.createElement('option');
+            opt.value = med.id;
+            const esp = med.especialidades?.nome ? ` - ${med.especialidades.nome}` : '';
+            opt.textContent = `${med.nome}${esp}`;
+            selectMedico.appendChild(opt);
+          });
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const dados = {
+            paciente_id: selectPaciente ? selectPaciente.value : '',
+            medico_id: selectMedico ? selectMedico.value : '',
+            usuario_id: usuario.id,
+            data_hora: form.querySelector('[name="data_hora"]')?.value || '',
+            motivo: form.querySelector('[name="motivo"]')?.value || ''
+          };
+
+          const resultado = await agendarConsulta(dados);
+          if (resultado.ok) {
+            window.location.href = 'consultas.html';
+          }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', inicializarTela);
+  </script>
 
 </body>
 </html>

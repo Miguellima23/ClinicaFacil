@@ -19,8 +19,14 @@
         <div class="logo-texto"><strong>Clínica Fácil</strong><span>Saúde e Bem-estar</span></div>
       </a>
       <div class="usuario">
-        <div class="usuario-info"><i class="fa-solid fa-circle-user"></i><div><strong>Olá, Usuário</strong><span>Administrador</span></div></div>
-        <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div>
+            <strong id="nomeUsuario">Carregando...</strong>
+            <span id="perfilUsuario"></span>
+          </div>
+        </div>
+        <a href="#" id="btnSair" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
@@ -35,7 +41,7 @@
   <main class="container">
     <div class="tabela-container" style="padding: 30px; max-width: 800px; margin: 0 auto 60px auto;">
       
-      <form action="pacientes.html" method="GET">
+      <form id="formPaciente" action="pacientes.html" method="GET">
         
         <div class="form-group">
           <label>Nome Completo</label>
@@ -74,6 +80,82 @@
       </form>
     </div>
   </main>
+
+  <script type="module">
+    import { exigirAutenticacao, sair } from './js/autenticacao.js';
+    import { cadastrarPaciente } from './js/pacientes.js';
+
+    function formatarPerfil(perfil) {
+      const p = String(perfil || '').trim().toLowerCase();
+      if (p === 'admin' || p === 'administrador') return 'Administrador';
+      if (p === 'medico') return 'Médico';
+      if (p === 'recepcionista') return 'Recepcionista';
+      return perfil ? perfil.charAt(0).toUpperCase() + perfil.slice(1) : '';
+    }
+
+    async function inicializarTela() {
+      const usuario = await exigirAutenticacao();
+      if (!usuario) return;
+
+      const nomeEl = document.querySelector('#nomeUsuario');
+      const perfilEl = document.querySelector('#perfilUsuario');
+      const btnSair = document.querySelector('#btnSair');
+
+      if (nomeEl) nomeEl.textContent = `Olá, ${usuario.nome}`;
+      if (perfilEl) perfilEl.textContent = formatarPerfil(usuario.perfil);
+      if (btnSair) {
+        btnSair.setAttribute('title', 'Sair');
+        btnSair.addEventListener('click', async (e) => {
+          e.preventDefault();
+          await sair();
+        });
+      }
+
+      const form = document.querySelector('#formPaciente');
+      const inputCpf = form?.querySelector('[name="cpf"]');
+      const inputNascimento = form?.querySelector('[name="data_nascimento"]');
+
+      // Limita data de nascimento até hoje
+      if (inputNascimento) {
+        inputNascimento.max = new Date().toISOString().split('T')[0];
+      }
+
+      // Garante que só entrem números no CPF enquanto digita
+      if (inputCpf) {
+        inputCpf.addEventListener('input', () => {
+          inputCpf.value = inputCpf.value.replace(/\D/g, '').slice(0, 11);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const botaoSalvar = form.querySelector('button[type="submit"]');
+          if (botaoSalvar) botaoSalvar.disabled = true;
+
+          try {
+            const dados = {
+              nome: form.querySelector('[name="nome"]')?.value || '',
+              cpf: form.querySelector('[name="cpf"]')?.value || '',
+              data_nascimento: form.querySelector('[name="data_nascimento"]')?.value || '',
+              telefone: form.querySelector('[name="telefone"]')?.value || '',
+              email: form.querySelector('[name="email"]')?.value || ''
+            };
+
+            const resultado = await cadastrarPaciente(dados);
+            if (resultado.ok) {
+              window.location.href = 'pacientes.html';
+            }
+          } finally {
+            if (botaoSalvar) botaoSalvar.disabled = false;
+          }
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', inicializarTela);
+  </script>
 
 </body>
 </html>
