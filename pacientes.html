@@ -12,6 +12,7 @@
 </head>
 <body>
 
+  <!-- Cabeçalho Padrão -->
   <header class="topo">
     <div class="container topo-flex">
       <a href="index.html" class="logo">
@@ -24,13 +25,17 @@
       <div class="usuario">
         <div class="usuario-info">
           <i class="fa-solid fa-circle-user"></i>
-          <div><strong>Olá, Usuário</strong><span>Administrador</span></div>
+          <div>
+            <strong>Olá, Usuário</strong>
+            <span>Administrador</span>
+          </div>
         </div>
-        <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <a href="login.html" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
 
+  <!-- Título da Página -->
   <div class="pagina-header">
     <div class="container">
       <h1><i class="fa-solid fa-users"></i> Pacientes</h1>
@@ -38,53 +43,123 @@
     </div>
   </div>
 
-  <main class="container layout-pagina">
-    <aside class="sidebar">
-      <a href="form_paciente.html" class="btn-primario"><i class="fa-solid fa-plus"></i> Cadastrar Paciente</a>
-      <div class="card-lateral">
-        <i class="fa-solid fa-users icone-lateral"></i>
-        <h2>—</h2>
-        <p>Total de Pacientes</p>
+  <main class="container">
+    
+    <!-- CARDS DE RESUMO (Igual à página de Médicos) -->
+    <section class="dashboard-cards">
+      <div class="card-resumo">
+        <div class="icone-resumo azul"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <h3>—</h3>
+          <p>Total de Pacientes</p>
+        </div>
       </div>
-      <div class="card-lateral">
-        <i class="fa-solid fa-user-check icone-lateral"></i>
-        <h2>—</h2>
-        <p>Pacientes Ativos</p>
+      <div class="card-resumo">
+        <div class="icone-resumo verde"><i class="fa-solid fa-user-check"></i></div>
+        <div>
+          <h3>—</h3>
+          <p>Pacientes Ativos</p>
+        </div>
       </div>
-    </aside>
+      <div class="card-resumo">
+        <div class="icone-resumo vermelho"><i class="fa-solid fa-calendar-check"></i></div>
+        <div>
+          <h3>—</h3>
+          <p>Consultas Hoje</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="conteudo-principal">
-      <div class="barra-pesquisa">
-        <input type="text" placeholder="Buscar por nome, CPF ou telefone...">
-        <button><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
-      </div>
+    <div class="layout-pagina">
+      
+      <!-- Barra Lateral -->
+      <aside class="sidebar">
+        <a href="form_paciente.html" class="btn-primario"><i class="fa-solid fa-plus"></i> Cadastrar Paciente</a>
+        
+        <div class="filtro-rapido">
+          <h4><i class="fa-solid fa-filter"></i> Filtrar por</h4>
+          <ul class="lista-filtros">
+            <li class="ativo">Todos</li>
+            <li>Mais recentes</li>
+            <li>Ordem alfabética</li>
+          </ul>
+        </div>
+      </aside>
 
-      <div class="tabela-container">
-        <table class="tabela">
-          <thead>
-            <tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Ações</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>João Silva Teste</td><td>111.111.111-11</td><td>(88) 90000-0001</td>
-              <td>
-                <div class="acoes-tabela">
-                  <button class="btn-acao editar"><i class="fa-solid fa-pen"></i></button>
-                  <button class="btn-acao excluir"><i class="fa-solid fa-trash"></i></button>
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td>Maria Oliveira Teste</td><td>222.222.222-22</td><td>(88) 90000-0002</td>
-              <td>
-                <div class="acoes-tabela">
-                  <button class="btn-acao editar"><i class="fa-solid fa-pen"></i></button>
-                  <button class="btn-acao excluir"><i class="fa-solid fa-trash"></i></button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- Conteúdo Principal -->
+      <div class="conteudo-principal">
+        
+        <div class="barra-pesquisa">
+          <input type="text" placeholder="Buscar por nome, CPF ou telefone...">
+          <button><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+        </div>
+
+        <!-- Tabela de Pacientes -->
+        <div class="tabela-container">
+          <table class="tabela tabela-moderna">
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dados baseados no script SQL -->
+              <tr>
+                <td>
+                  <div class="info-usuario">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                      <strong>João Silva Teste</strong>
+                      <span>joao.teste@example.invalid</span>
+                    </div>
+                  </div>
+                </td>
+                <td>111.111.111-11</td>
+                <td>(88) 90000-0001</td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn-acao editar"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn-acao excluir"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="info-usuario">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                      <strong>Maria Oliveira Teste</strong>
+                      <span>maria.teste@example.invalid</span>
+                    </div>
+                  </div>
+                </td>
+                <td>222.222.222-22</td>
+                <td>(88) 90000-0002</td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn-acao editar"><i class="fa-solid fa-pen"></i></button>
+                    <button class="btn-acao excluir"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Paginação -->
+        <div class="paginacao">
+          <span>Mostrando 1-2 de 5 pacientes</span>
+          <div class="botoes-paginacao">
+            <button><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="ativo">1</button>
+            <button>2</button>
+            <button><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+
       </div>
     </div>
   </main>

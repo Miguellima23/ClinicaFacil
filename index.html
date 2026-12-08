@@ -5,26 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clínica Fácil - Início</title>
   
-  <!-- Chamando os arquivos CSS específicos para a Home -->
   <link rel="stylesheet" href="css/estilo.css" />
   <link rel="stylesheet" href="css/home.css" />
   <link rel="stylesheet" href="css/responsivo.css" />
-  
-  <!-- Ícones do FontAwesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-  <!-- CABEÇALHO PADRÃO: Logo e Usuário -->
+  <!-- CABEÇALHO PADRÃO -->
   <header class="topo">
     <div class="container topo-flex">
       
-     <a href="index.html" class="logo">
+      <!-- Logo clicável que volta para o Início -->
+      <a href="index.html" class="logo">
         <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
         <div class="logo-texto">
           <strong>Clínica Fácil</strong>
           <span>Saúde e Bem-estar</span>
         </div>
+      </a>
+
+      <!-- Área do Usuário -->
       <div class="usuario">
         <div class="usuario-info">
           <i class="fa-solid fa-circle-user"></i>
@@ -35,10 +36,11 @@
         </div>
         <a href="login.html" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
+      
     </div>
   </header>
 
-  <!-- BANNER: Boas-vindas -->
+  <!-- BANNER DE BOAS-VINDAS -->
   <section class="banner">
     <div class="container">
       <div class="banner-texto">
@@ -51,7 +53,8 @@
   </section>
 
   <main class="container">
-    <!-- CARDS DE INDICADORES (Dados virão do banco de dados) -->
+    
+    <!-- CARDS DE INDICADORES (Dados virão da View vw_dashboard_resumo) -->
     <section class="indicadores">
       <div class="card-indicador">
         <div class="icone-indicador"><i class="fa-solid fa-users"></i></div>
@@ -76,8 +79,9 @@
       </div>
     </section>
 
-    <!-- MENU EM GRADE: Links para as outras páginas -->
+    <!-- MENU DE NAVEGAÇÃO EM GRADE -->
     <section class="menu-grade">
+      
       <a href="pacientes.html" class="bloco-menu">
         <div class="bloco-icone"><i class="fa-solid fa-users"></i></div>
         <div class="bloco-texto">
@@ -86,6 +90,7 @@
         </div>
         <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
       </a>
+
       <a href="medicos.html" class="bloco-menu">
         <div class="bloco-icone"><i class="fa-solid fa-user-doctor"></i></div>
         <div class="bloco-texto">
@@ -94,6 +99,7 @@
         </div>
         <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
       </a>
+
       <a href="consultas.html" class="bloco-menu">
         <div class="bloco-icone"><i class="fa-solid fa-calendar-days"></i></div>
         <div class="bloco-texto">
@@ -102,14 +108,7 @@
         </div>
         <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
       </a>
-      <a href="cadastros.html" class="bloco-menu">
-        <div class="bloco-icone"><i class="fa-solid fa-gear"></i></div>
-        <div class="bloco-texto">
-          <h3>Cadastros</h3>
-          <p>Gerenciar usuários</p>
-        </div>
-        <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
-      </a>
+
       <a href="historico.html" class="bloco-menu">
         <div class="bloco-icone"><i class="fa-solid fa-clipboard-list"></i></div>
         <div class="bloco-texto">
@@ -118,6 +117,7 @@
         </div>
         <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
       </a>
+
       <a href="relatorios.html" class="bloco-menu">
         <div class="bloco-icone"><i class="fa-solid fa-chart-line"></i></div>
         <div class="bloco-texto">
@@ -126,10 +126,11 @@
         </div>
         <div class="bloco-seta"><i class="fa-solid fa-chevron-right"></i></div>
       </a>
+
     </section>
   </main>
 
-  <!-- RODAPÉ PADRÃO -->
+  <!-- RODAPÉ -->
   <footer class="rodape">
     <div class="container">
       <p><i class="fa-solid fa-heart-pulse"></i> Nossa missão é cuidar de você!</p>

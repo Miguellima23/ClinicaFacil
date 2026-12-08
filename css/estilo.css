@@ -7,7 +7,6 @@
 }
 
 :root {
-  /* Cores padrão do sistema */
   --azul-escuro: #1e3a8a;
   --azul-hover: #152c6b;
   --azul-claro: #3b82f6;
@@ -25,7 +24,6 @@ body {
   line-height: 1.5;
 }
 
-/* Container que centraliza o conteúdo */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -46,7 +44,6 @@ body {
   align-items: center;
 }
 
-/* Logo clicável que volta pro index */
 .logo {
   display: flex;
   align-items: center;
@@ -69,60 +66,25 @@ body {
   transition: 0.3s;
 }
 
-.logo:hover .logo-icone {
-  transform: scale(1.05);
-}
+.logo:hover .logo-icone { transform: scale(1.05); }
 
-.logo-texto {
-  display: flex;
-  flex-direction: column;
-}
+.logo-texto { display: flex; flex-direction: column; }
+.logo-texto strong { font-size: 1.4rem; color: var(--azul-escuro); line-height: 1; }
+.logo-texto span { font-size: 0.8rem; color: var(--texto-secundario); font-weight: 500; }
 
-.logo-texto strong {
-  font-size: 1.4rem;
-  color: var(--azul-escuro);
-  line-height: 1;
-}
-
-.logo-texto span {
-  font-size: 0.8rem;
-  color: var(--texto-secundario);
-  font-weight: 500;
-}
-
-/* Área do usuário logado */
 .usuario {
   display: flex;
   align-items: center;
   gap: 20px;
+  margin-left: auto; /* Empurra o usuário para a direita */
 }
 
-.usuario-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.usuario-info { display: flex; align-items: center; gap: 10px; }
+.usuario-info i { font-size: 2.2rem; color: var(--azul-escuro); }
+.usuario-info div { display: flex; flex-direction: column; }
+.usuario-info strong { font-size: 0.95rem; }
+.usuario-info span { font-size: 0.8rem; color: var(--texto-secundario); }
 
-.usuario-info i {
-  font-size: 2.2rem;
-  color: var(--azul-escuro);
-}
-
-.usuario-info div {
-  display: flex;
-  flex-direction: column;
-}
-
-.usuario-info strong {
-  font-size: 0.95rem;
-}
-
-.usuario-info span {
-  font-size: 0.8rem;
-  color: var(--texto-secundario);
-}
-
-/* Botão de sair (setinha) */
 .btn-sair {
   color: var(--azul-escuro);
   font-size: 1.5rem;
@@ -132,10 +94,7 @@ body {
   align-items: center;
 }
 
-.btn-sair:hover {
-  color: var(--azul-claro);
-  transform: translateX(3px);
-}
+.btn-sair:hover { color: var(--azul-claro); transform: translateX(3px); }
 
 /* ===== BOTÕES PADRÃO ===== */
 .btn-primario {
@@ -155,9 +114,7 @@ body {
   cursor: pointer;
 }
 
-.btn-primario:hover {
-  background-color: var(--azul-claro);
-}
+.btn-primario:hover { background-color: var(--azul-claro); }
 
 .btn-secundario {
   background-color: transparent;
@@ -172,10 +129,7 @@ body {
   cursor: pointer;
 }
 
-.btn-secundario:hover {
-  background-color: var(--azul-escuro);
-  color: var(--branco);
-}
+.btn-secundario:hover { background-color: var(--azul-escuro); color: var(--branco); }
 
 /* ===== RODAPÉ ===== */
 .rodape {
@@ -187,6 +141,4 @@ body {
   font-size: 0.9rem;
 }
 
-.rodape i {
-  color: var(--azul-escuro);
-}
+.rodape i { color: var(--azul-escuro); }

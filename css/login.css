@@ -1,184 +1,125 @@
-/* ===== FUNDO DA PÁGINA ===== */
-.login-body {
-  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+/* =====================================================
+   TELA DE LOGIN (Exatamente como o seu amigo fez)
+   ===================================================== */
+.login-pagina {
   min-height: 100vh;
-  margin: 0;
-  padding: 20px;
-}
-
-/* ===== CARD DE LOGIN ===== */
-.login-card {
-  background: var(--branco, #ffffff);
-  width: 100%;
-  max-width: 420px;
-  border-radius: 20px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-  padding: 40px;
-  animation: subir 0.5s ease-out;
-}
-
-/* Animação suave para o card aparecer */
-@keyframes subir {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== TOPO (LOGO E TÍTULO) ===== */
-.login-header {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.logo-login {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, var(--azul-escuro, #1e3a8a), var(--azul-claro, #3b82f6));
-  color: var(--branco, #ffffff);
-  border-radius: 50%;
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-size: 2rem;
-  margin: 0 auto 20px auto;
-  box-shadow: 0 10px 20px rgba(30, 58, 138, 0.3);
+  justify-content: center;
+  padding: 20px;
+  background:
+    linear-gradient(135deg, rgba(30, 58, 138, 0.08), rgba(59, 130, 246, 0.12)),
+    var(--fundo-pagina);
 }
 
-.login-header h1 {
-  font-size: 1.8rem;
-  color: var(--texto-principal, #1e293b);
-  margin-bottom: 8px;
+.login-card {
+  width: min(100%, 420px);
+  background: var(--branco);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--borda-raio);
+  padding: 36px;
+  box-shadow: 0 12px 30px rgba(30, 58, 138, 0.12);
 }
 
-.login-header p {
-  color: var(--texto-secundario, #64748b);
-  font-size: 0.95rem;
+.login-marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
-/* ===== CAMPOS DE INPUT ===== */
-.form-group {
+.login-icone {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul-escuro), var(--azul-claro));
+  color: var(--branco);
+  font-size: 1.35rem;
+  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.3);
+}
+
+.login-marca h1 {
+  color: var(--azul-escuro);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.login-marca p {
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.login-card > h2 {
+  color: var(--texto-principal);
+  font-size: 1.25rem;
   margin-bottom: 20px;
 }
 
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--texto-secundario, #64748b);
+.login-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-formulario label {
+  color: var(--texto-principal);
+  font-size: 0.9rem;
   font-weight: 600;
-  font-size: 0.85rem;
 }
 
-.input-com-icone {
-  position: relative;
-}
+.campo-input { position: relative; }
 
-.input-com-icone i {
+.campo-input i {
   position: absolute;
   left: 15px;
   top: 50%;
   transform: translateY(-50%);
-  color: #94a3b8;
-  font-size: 1.1rem;
+  color: var(--texto-secundario);
 }
 
-.input-com-icone .form-control {
+.campo-input input {
   width: 100%;
-  padding: 14px 15px 14px 45px; /* Espaço para o ícone na esquerda */
+  height: 48px;
+  padding: 10px 15px 10px 44px;
   border: 1px solid #cbd5e1;
-  border-radius: 10px;
+  border-radius: var(--borda-raio);
+  color: var(--texto-principal);
+  background: var(--branco);
   outline: none;
-  font-size: 0.95rem;
-  transition: 0.2s;
-  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.input-com-icone .form-control:focus {
-  border-color: var(--azul-escuro, #1e3a8a);
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+.campo-input input:focus {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
 }
 
-/* ===== OPÇÕES (LEMBRAR / ESQUECEU) ===== */
-.login-opcoes {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
-  font-size: 0.85rem;
-}
-
-.lembrar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--texto-secundario, #64748b);
-  cursor: pointer;
-}
-
-.lembrar input[type="checkbox"] {
-  accent-color: var(--azul-escuro, #1e3a8a); /* Cor do checkbox */
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-}
-
-.esqueceu-senha {
-  color: var(--azul-escuro, #1e3a8a);
-  text-decoration: none;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.esqueceu-senha:hover {
-  color: var(--azul-claro, #3b82f6);
-}
-
-/* ===== BOTÃO ENTRAR ===== */
-.btn-login {
+.login-botao {
   width: 100%;
-  padding: 14px;
+  margin-top: 4px;
+  min-height: 48px;
   font-size: 1rem;
-  font-weight: 600;
-  border-radius: 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  transition: all 0.3s;
 }
 
-.btn-login:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+.login-botao:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
-/* ===== RODAPÉ ===== */
-.login-rodape {
-  margin-top: 30px;
+.login-mensagem {
+  min-height: 20px;
+  color: #b91c1c;
+  font-size: 0.88rem;
   text-align: center;
-  font-size: 0.85rem;
-  color: var(--texto-secundario, #64748b);
-}
-
-.login-rodape a {
-  color: var(--azul-escuro, #1e3a8a);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.login-rodape a:hover {
-  text-decoration: underline;
-}
-
-/* ===== RESPONSIVIDADE PARA CELULAR ===== */
-@media (max-width: 480px) {
-  .login-card {
-    padding: 30px 20px;
-  }
-  
-  .login-header h1 {
-    font-size: 1.5rem;
-  }
 }

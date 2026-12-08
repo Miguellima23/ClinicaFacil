@@ -1,4 +1,4 @@
-
+/* ===== BANNER DE BOAS-VINDAS ===== */
 .banner {
   background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
   padding: 60px 0;
@@ -13,22 +13,9 @@
   align-items: center;
 }
 
-.banner h1 {
-  font-size: 2.5rem;
-  font-weight: 400;
-  margin-bottom: 10px;
-}
-
-.banner h1 span {
-  font-weight: 700;
-  color: var(--azul-destaque);
-}
-
-.banner p {
-  font-size: 1.2rem;
-  color: #cbd5e1;
-  margin-bottom: 20px;
-}
+.banner h1 { font-size: 2.5rem; font-weight: 400; margin-bottom: 10px; }
+.banner h1 span { font-weight: 700; color: var(--azul-destaque); }
+.banner p { font-size: 1.2rem; color: #cbd5e1; margin-bottom: 20px; }
 
 .linha-decorativa {
   width: 80px;
@@ -83,7 +70,7 @@
 .dado-dinamico { color: var(--azul-escuro) !important; font-weight: 700; }
 .texto-indicador p { color: var(--texto-secundario); font-size: 0.95rem; }
 
-/* ===== MENU EM GRADE (INDEX) ===== */
+/* ===== MENU EM GRADE ===== */
 .menu-grade {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -127,10 +114,5 @@
 .bloco-texto h3 { font-size: 1.2rem; margin-bottom: 4px; }
 .bloco-texto p { color: var(--texto-secundario); font-size: 0.9rem; }
 
-.bloco-seta {
-  color: #cbd5e1;
-  font-size: 1.2rem;
-  transition: 0.3s;
-}
-
+.bloco-seta { color: #cbd5e1; font-size: 1.2rem; transition: 0.3s; }
 .bloco-menu:hover .bloco-seta { color: var(--azul-escuro); }

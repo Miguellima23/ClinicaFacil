@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clínica Fácil - Cadastrar Paciente</title>
+  <title>Clínica Fácil - Novo Paciente</title>
   
   <link rel="stylesheet" href="css/estilo.css" />
   <link rel="stylesheet" href="css/formularios.css" />
@@ -13,15 +13,14 @@
 <body>
 
   <header class="topo">
-    <a href="index.html" class="logo">
+    <div class="container topo-flex">
+      <a href="index.html" class="logo">
         <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
-        <div class="logo-texto">
-          <strong>Clínica Fácil</strong>
-          <span>Saúde e Bem-estar</span>
-        </div>
+        <div class="logo-texto"><strong>Clínica Fácil</strong><span>Saúde e Bem-estar</span></div>
+      </a>
       <div class="usuario">
         <div class="usuario-info"><i class="fa-solid fa-circle-user"></i><div><strong>Olá, Usuário</strong><span>Administrador</span></div></div>
-        <a href="index.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
@@ -29,7 +28,7 @@
   <div class="pagina-header">
     <div class="container">
       <h1><i class="fa-solid fa-user-plus"></i> Novo Paciente</h1>
-      <p>Preencha os dados abaixo para cadastrar um novo paciente.</p>
+      <p>Preencha os dados abaixo para adicionar um novo paciente.</p>
     </div>
   </div>
 
@@ -38,31 +37,33 @@
       
       <form action="pacientes.html" method="GET">
         
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Nome Completo</label>
-            <input type="text" name="nome" class="form-control" placeholder="Ex: Maria Silva Santos" required>
-          </div>
-          <div class="form-group">
-            <label>CPF (Apenas números)</label>
-            <input type="text" name="cpf" class="form-control" maxlength="11" placeholder="00000000000" required>
-          </div>
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" name="nome" class="form-control" placeholder="Ex: Maria Silva Santos" required>
         </div>
 
         <div class="form-grid">
           <div class="form-group">
+            <label>CPF (Apenas números)</label>
+            <!-- pattern="[0-9]{11}" garante que só aceite números e exatamente 11 dígitos -->
+            <input type="text" name="cpf" class="form-control" maxlength="11" pattern="[0-9]{11}" placeholder="00000000000" title="Digite 11 números sem pontos ou traços" required>
+          </div>
+          <div class="form-group">
             <label>Data de Nascimento</label>
+            <!-- max define a data máxima como hoje para não aceitar data futura -->
             <input type="date" name="data_nascimento" class="form-control" required>
           </div>
+        </div>
+
+        <div class="form-grid">
           <div class="form-group">
             <label>Telefone</label>
             <input type="tel" name="telefone" class="form-control" placeholder="(88) 90000-0000" required>
           </div>
-        </div>
-
-        <div class="form-group">
-          <label>E-mail (Opcional)</label>
-          <input type="email" name="email" class="form-control" placeholder="paciente@email.com">
+          <div class="form-group">
+            <label>E-mail (Opcional)</label>
+            <input type="email" name="email" class="form-control" placeholder="paciente@email.com">
+          </div>
         </div>
 
         <div class="form-actions">
