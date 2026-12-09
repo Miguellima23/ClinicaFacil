@@ -8,11 +8,71 @@
 .pagina-header h1 { font-size: 2rem; display: flex; align-items: center; gap: 15px; }
 .pagina-header p { color: #cbd5e1; margin-top: 5px; }
 
-/* ===== LAYOUT GERAL ===== */
+/* ===== LAYOUT GERAL (LATERAL E CONTEÚDO) ===== */
 .layout-pagina { display: flex; gap: 30px; margin-bottom: 60px; }
+.sidebar { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
 .conteudo-principal { flex: 1; min-width: 0; }
 
-/* ===== RESUMO GERAL (CARDS) ===== */
+/* Cards Laterais (Totalizadores) */
+.card-lateral {
+  background: var(--branco);
+  padding: 20px;
+  border-radius: var(--borda-raio);
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid var(--azul-escuro);
+}
+.icone-lateral { font-size: 2rem; color: var(--azul-escuro); margin-bottom: 10px; }
+.card-lateral h2 { font-size: 2rem; color: var(--texto-principal); }
+.card-lateral p { color: var(--texto-secundario); font-size: 0.9rem; }
+
+/* Menu lateral de filtros */
+.filtro-rapido {
+  background: var(--branco);
+  border-radius: var(--borda-raio);
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.filtro-rapido h4 { color: var(--texto-principal); font-size: 0.95rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+.lista-filtros { list-style: none; }
+.lista-filtros li {
+  padding: 8px 12px;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+.lista-filtros li:hover { background: #f1f5f9; color: var(--azul-escuro); }
+.lista-filtros li.ativo { background: #eff6ff; color: var(--azul-escuro); font-weight: 600; }
+
+/* Botões de Ordenação (Todos, Mais recentes, etc) */
+.sidebar button {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 0.9rem;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 5px;
+}
+.sidebar button:hover {
+  background: #f1f5f9;
+  color: var(--azul-escuro);
+}
+.sidebar button.ativo, .sidebar button:active {
+  background: #eff6ff;
+  color: var(--azul-escuro);
+  font-weight: 600;
+  border-color: var(--azul-claro);
+}
+
+/* ===== RESUMO GERAL (CARDS DASHBOARD) ===== */
 .resumo-header { margin-bottom: 20px; }
 .resumo-header h3 { font-size: 1.2rem; color: var(--texto-principal); }
 .resumo-header p { font-size: 0.9rem; color: var(--texto-secundario); margin-top: 4px; }
@@ -48,7 +108,7 @@
 .texto-resumo h3 { font-size: 2rem; color: var(--texto-principal); line-height: 1; margin-bottom: 5px; }
 .texto-resumo p { color: var(--texto-secundario); font-size: 0.9rem; }
 
-/* ===== GRÁFICOS ===== */
+/* ===== GRÁFICOS (RELATÓRIOS) ===== */
 .grafico-container {
   background: var(--branco);
   padding: 20px;
@@ -77,20 +137,58 @@
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .form-actions { display: flex; gap: 15px; justify-content: flex-end; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
 
+/* Barra de Pesquisa */
 .barra-pesquisa { display: flex; gap: 10px; margin-bottom: 20px; }
 .barra-pesquisa input { flex: 1; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: var(--borda-raio); outline: none; }
 .barra-pesquisa button { background-color: var(--azul-escuro); color: var(--branco); border: none; padding: 0 25px; border-radius: var(--borda-raio); cursor: pointer; font-weight: 600; }
 
+/* Tabelas */
 .tabela-container { background: var(--branco); border-radius: var(--borda-raio); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); overflow-x: auto; margin-bottom: 20px; }
 .tabela { width: 100%; border-collapse: collapse; }
 .tabela th, .tabela td { padding: 16px 20px; text-align: left; border-bottom: 1px solid #e2e8f0; }
 .tabela th { background-color: #f8fafc; color: var(--texto-secundario); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
 .tabela tr:hover { background-color: #f8fafc; }
+.tabela tr:last-child td { border-bottom: none; }
 
+/* Avatar e Nome */
+.info-usuario { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #eff6ff; color: var(--azul-escuro);
+  display: flex; justify-content: center; align-items: center; font-size: 1.2rem;
+}
+.info-usuario div { display: flex; flex-direction: column; }
+.info-usuario strong { color: var(--texto-principal); font-size: 0.95rem; }
+.info-usuario span { color: var(--texto-secundario); font-size: 0.8rem; }
+
+/* Botões de Ação */
+.acoes-tabela { display: flex; gap: 8px; }
+.btn-acao {
+  width: 32px; height: 32px; border-radius: 8px; border: none;
+  cursor: pointer; display: flex; justify-content: center; align-items: center;
+  font-size: 0.9rem; transition: 0.2s;
+}
+.btn-acao.editar { background: #f1f5f9; color: var(--azul-escuro); }
+.btn-acao.editar:hover { background: var(--azul-escuro); color: var(--branco); }
+.btn-acao.excluir { background: #fee2e2; color: #b91c1c; }
+.btn-acao.excluir:hover { background: #b91c1c; color: var(--branco); }
+
+/* Tags de Status */
 .tag { padding: 6px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
 .tag.agendada { background-color: #fef9c3; color: #854d0e; }
 .tag.realizada { background-color: #dcfce7; color: #166534; }
 .tag.cancelada { background-color: #fee2e2; color: #b91c1c; }
+
+/* Paginação */
+.paginacao { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--texto-secundario); }
+.botoes-paginacao { display: flex; gap: 5px; }
+.botoes-paginacao button {
+  width: 35px; height: 35px; border-radius: 8px; border: 1px solid #e2e8f0;
+  background: var(--branco); color: var(--texto-secundario); cursor: pointer; transition: 0.2s;
+}
+.botoes-paginacao button.ativo, .botoes-paginacao button:hover {
+  background: var(--azul-escuro); color: var(--branco); border-color: var(--azul-escuro);
+}
 
 /* ===== ESTRUTURA DO MENU OFF-CANVAS (SÓ PARA RELATÓRIOS) ===== */
 .btn-menu-lateral {
@@ -156,15 +254,8 @@
   cursor: pointer;
 }
 
-.lista-filtros { list-style: none; padding: 20px; }
-.lista-filtros li {
+.sidebar-offcanvas .lista-filtros { padding: 20px; }
+.sidebar-offcanvas .lista-filtros li {
   padding: 12px 15px;
-  color: var(--texto-secundario);
-  cursor: pointer;
-  border-radius: 6px;
-  margin-bottom: 5px;
   font-size: 0.95rem;
-  transition: 0.2s;
 }
-.lista-filtros li:hover { background: #f1f5f9; color: var(--azul-escuro); }
-.lista-filtros li.ativo { background: #eff6ff; color: var(--azul-escuro); font-weight: 600; }
