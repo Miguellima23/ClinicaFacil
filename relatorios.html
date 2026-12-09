@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="css/formularios.css" />
   <link rel="stylesheet" href="css/responsivo.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath fill='%23ffffff' d='M27 16h10v11h11v10H37v11H27V37H16V27h11z'/%3E%3C/svg%3E">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -17,60 +18,192 @@
     <div class="container topo-flex">
       <a href="index.html" class="logo">
         <div class="logo-icone"><i class="fa-solid fa-plus"></i></div>
-        <div class="logo-texto"><strong>Clínica Fácil</strong><span>Saúde e Bem-estar</span></div>
+        <div class="logo-texto">
+          <strong>Clínica Fácil</strong>
+          <span>Saúde e Bem-estar</span>
+        </div>
       </a>
       <div class="usuario">
-        <div class="usuario-info"><i class="fa-solid fa-circle-user"></i><div><strong>Olá, Usuário</strong><span>Administrador</span></div></div>
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div><strong>Olá, Usuário</strong><span>Administrador</span></div>
+        </div>
         <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
 
   <div class="pagina-header">
-    <div class="container">
-      <h1><i class="fa-solid fa-chart-line"></i> Relatórios e Indicadores</h1>
-      <p>Visualize o panorama geral de atendimentos da clínica.</p>
+    <div class="container" style="display: flex; align-items: center; gap: 20px;">
+      <!-- BOTÃO PARA ABRIR O MENU -->
+      <button class="btn-menu-lateral" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      
+      <div>
+        <h1><i class="fa-solid fa-chart-line"></i> Relatórios</h1>
+        <p>Selecione um relatório para visualizar os dados.</p>
+      </div>
     </div>
   </div>
 
-  <main class="container">
+  <main class="container" style="position: relative;">
     
-    <!-- Cards (View vw_dashboard_resumo) -->
-    <section class="dashboard-cards">
-      <div class="card-resumo">
-        <div class="icone-resumo azul"><i class="fa-solid fa-users"></i></div>
-        <div><h3>—</h3><p>Total de Pacientes</p></div>
-      </div>
-      <div class="card-resumo">
-        <div class="icone-resumo verde"><i class="fa-solid fa-user-doctor"></i></div>
-        <div><h3>—</h3><p>Total de Médicos</p></div>
-      </div>
-      <div class="card-resumo">
-        <div class="icone-resumo vermelho"><i class="fa-solid fa-calendar-check"></i></div>
-        <div><h3>—</h3><p>Consultas Realizadas</p></div>
-      </div>
-    </section>
+    <!-- FUNDO ESCURO -->
+    <div class="overlay" id="overlay" onclick="fecharMenu()"></div>
 
-    <!-- Gráfico de Barras (View vw_consultas_por_especialidade) -->
-    <div class="grafico-container">
-      <h3>Consultas por Especialidade</h3>
-      <div class="grafico-barras">
-        <div class="barra-grupo">
-          <div class="barra" style="height: 80%;"></div>
-          <span>Clínica Geral</span>
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar-offcanvas" id="sidebar">
+      <div class="sidebar-header">
+        <h4><i class="fa-solid fa-list-ul"></i> Relatórios</h4>
+        <button class="btn-fechar-menu" onclick="fecharMenu()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      
+      <ul class="lista-filtros" id="menu-relatorios">
+        <li class="ativo" data-relatorio="geral" onclick="carregarRelatorio('geral', this)">Resumo Geral</li>
+        <li data-relatorio="medicos" onclick="carregarRelatorio('medicos', this)">Consultas por Médico</li>
+        <li data-relatorio="especialidades" onclick="carregarRelatorio('especialidades', this)">Consultas por Especialidade</li>
+        <li data-relatorio="status" onclick="carregarRelatorio('status', this)">Consultas por Status</li>
+      </ul>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="conteudo-principal">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 id="titulo-relatorio" style="font-size: 1.4rem; color: var(--texto-principal);">Resumo Geral</h2>
+      </div>
+
+      <!-- CARDS -->
+      <div id="area-cards" style="display: block;">
+        <div class="resumo-header">
+          <div>
+            <h3>Visão Geral da Clínica</h3>
+            <p>Indicadores atualizados em tempo real.</p>
+          </div>
         </div>
-        <div class="barra-grupo">
-          <div class="barra" style="height: 50%;"></div>
-          <span>Cardiologia</span>
-        </div>
-        <div class="barra-grupo">
-          <div class="barra" style="height: 30%;"></div>
-          <span>Pediatria</span>
+
+        <div class="dashboard-cards" style="margin-top: 20px;">
+          <div class="card-resumo">
+            <div class="icone-resumo azul"><i class="fa-solid fa-users"></i></div>
+            <div class="texto-resumo">
+              <h3>1.248</h3>
+              <p>Pacientes Cadastrados</p>
+            </div>
+          </div>
+          
+          <div class="card-resumo">
+            <div class="icone-resumo verde"><i class="fa-solid fa-user-doctor"></i></div>
+            <div class="texto-resumo">
+              <h3>146</h3>
+              <p>Médicos Ativos</p>
+            </div>
+          </div>
+          
+          <div class="card-resumo">
+            <div class="icone-resumo vermelho"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="texto-resumo">
+              <h3>85</h3>
+              <p>Consultas Realizadas</p>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- GRÁFICO -->
+      <div class="grafico-container" id="area-grafico" style="display: none;">
+        <canvas id="meuGrafico"></canvas>
+      </div>
+
     </div>
-
   </main>
+
+  
+  <script>
+    // Variável global do gráfico
+    let meuGraficoInstance = null;
+
+    // Função para abrir/fechar o menu
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      sidebar.classList.toggle('aberta');
+      overlay.classList.toggle('visivel');
+    }
+
+    function fecharMenu() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      sidebar.classList.remove('aberta');
+      overlay.classList.remove('visivel');
+    }
+
+    // Função para carregar os relatórios
+    function carregarRelatorio(tipo, elemento) {
+      // Atualiza o visual do menu
+      document.querySelectorAll('#menu-relatorios li').forEach(li => li.classList.remove('ativo'));
+      elemento.classList.add('ativo');
+
+      const titulo = document.getElementById('titulo-relatorio');
+      const areaCards = document.getElementById('area-cards');
+      const areaGrafico = document.getElementById('area-grafico');
+      const canvas = document.getElementById('meuGrafico');
+      const ctx = canvas.getContext('2d');
+
+      // Esconde o menu lateral
+      fecharMenu();
+
+      // Destrói o gráfico antigo se existir
+      if (meuGraficoInstance) {
+        meuGraficoInstance.destroy();
+      }
+
+      if (tipo === 'geral') {
+        titulo.innerText = 'Resumo Geral';
+        areaCards.style.display = 'block';
+        areaGrafico.style.display = 'none';
+      } else {
+        areaCards.style.display = 'none';
+        areaGrafico.style.display = 'flex';
+        
+        let config = {};
+
+        if (tipo === 'medicos') {
+          titulo.innerText = 'Consultas por Médico';
+          config = {
+            type: 'bar',
+            data: {
+              labels: ['Dra. Carla', 'Dr. Roberto', 'Dra. Fernanda', 'Dr. Marcos', 'Dr. Paulo'],
+              datasets: [{ label: 'Consultas', data: [120, 95, 80, 60, 45], backgroundColor: '#3b82f6', borderRadius: 6 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+          };
+        } else if (tipo === 'especialidades') {
+          titulo.innerText = 'Consultas por Especialidade';
+          config = {
+            type: 'doughnut',
+            data: {
+              labels: ['Clínica Geral', 'Cardiologia', 'Pediatria', 'Dermatologia'],
+              datasets: [{ data: [300, 250, 150, 100], backgroundColor: ['#1e3a8a', '#3b82f6', '#93c5fd', '#cbd5e1'], borderWidth: 2, borderColor: '#fff' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'right' } } }
+          };
+        } else if (tipo === 'status') {
+          titulo.innerText = 'Consultas por Status';
+          config = {
+            type: 'doughnut',
+            data: {
+              labels: ['Agendadas', 'Realizadas', 'Canceladas'],
+              datasets: [{ data: [50, 200, 20], backgroundColor: ['#fef08a', '#4ade80', '#f87171'], borderWidth: 2, borderColor: '#fff' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'right' } } }
+          };
+        }
+
+        meuGraficoInstance = new Chart(ctx, config);
+      }
+    }
+  </script>
 
 </body>
 </html>
