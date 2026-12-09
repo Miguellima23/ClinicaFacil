@@ -1,7 +1,7 @@
 import { supabase } from './supabase.js';
 import { exigirAutenticacao, sair } from './autenticacao.js';
 
-let instanciaGraficoEspecialidades = null;
+let instanciaGrafico = null;
 
 function normalizarTexto(texto) {
   return (texto || '')
@@ -41,7 +41,6 @@ async function configurarCabecalhoUsuario() {
   return usuario;
 }
 
-// Busca o resumo geral do dashboard
 export async function obterResumoDashboard() {
   const { data, error } = await supabase
     .from('vw_dashboard_resumo')
@@ -56,7 +55,6 @@ export async function obterResumoDashboard() {
   return data;
 }
 
-// Busca consultas agrupadas por médico
 export async function obterConsultasPorMedico() {
   const { data, error } = await supabase
     .from('vw_consultas_por_medico')
@@ -71,7 +69,6 @@ export async function obterConsultasPorMedico() {
   return data || [];
 }
 
-// Busca consultas agrupadas por especialidade
 export async function obterConsultasPorEspecialidade() {
   const { data, error } = await supabase
     .from('vw_consultas_por_especialidade')
@@ -86,7 +83,6 @@ export async function obterConsultasPorEspecialidade() {
   return data || [];
 }
 
-// Busca consultas agrupadas por situação (status)
 export async function obterConsultasPorStatus() {
   const { data, error } = await supabase
     .from('vw_consultas_por_status')
@@ -122,7 +118,6 @@ function preencherCardsResumo(resumo) {
   if (realizadasEl) realizadasEl.textContent = String(consultasRealizadas);
 }
 
-// Renderiza gráfico bonito com Chart.js
 export function renderizarGrafico(canvasId, tipo, rotulos, valores, titulo) {
   if (typeof Chart === 'undefined') {
     console.warn('Chart.js não foi carregado na página.');
@@ -135,8 +130,8 @@ export function renderizarGrafico(canvasId, tipo, rotulos, valores, titulo) {
     return null;
   }
 
-  if (instanciaGraficoEspecialidades) {
-    instanciaGraficoEspecialidades.destroy();
+  if (instanciaGrafico) {
+    instanciaGrafico.destroy();
   }
 
   const paletaFundo = [
@@ -160,7 +155,9 @@ export function renderizarGrafico(canvasId, tipo, rotulos, valores, titulo) {
   const coresFundo = rotulos.map((_, i) => paletaFundo[i % paletaFundo.length]);
   const coresBorda = rotulos.map((_, i) => paletaBorda[i % paletaBorda.length]);
 
-  instanciaGraficoEspecialidades = new Chart(canvas, {
+  const eRosca = tipo === 'doughnut' || tipo === 'pie';
+
+  instanciaGrafico = new Chart(canvas, {
     type: tipo || 'bar',
     data: {
       labels: rotulos,
@@ -171,7 +168,7 @@ export function renderizarGrafico(canvasId, tipo, rotulos, valores, titulo) {
           backgroundColor: coresFundo,
           borderColor: coresBorda,
           borderWidth: 1.5,
-          borderRadius: 8,
+          borderRadius: eRosca ? 0 : 8,
           maxBarThickness: 56
         }
       ]
@@ -181,7 +178,8 @@ export function renderizarGrafico(canvasId, tipo, rotulos, valores, titulo) {
       maintainAspectRatio: false,
       plugins: {
         legend: {
-          display: false
+          display: eRosca,
+          position: 'bottom'
         },
         tooltip: {
           backgroundColor: '#0f172a',
@@ -189,80 +187,152 @@ export function renderizarGrafico(canvasId, tipo, rotulos, valores, titulo) {
           cornerRadius: 8
         }
       },
-      scales: {
-        y: {
-          beginAtZero: true,
-          ticks: {
-            precision: 0,
-            color: '#475569'
-          },
-          grid: {
-            color: 'rgba(148, 163, 184, 0.2)'
-          }
-        },
-        x: {
-          ticks: {
-            color: '#334155',
-            font: {
-              weight: '600'
+      scales: eRosca
+        ? {}
+        : {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                precision: 0,
+                color: '#475569'
+              },
+              grid: {
+                color: 'rgba(148, 163, 184, 0.2)'
+              }
+            },
+            x: {
+              ticks: {
+                color: '#334155',
+                font: {
+                  weight: '600'
+                }
+              },
+              grid: {
+                display: false
+              }
             }
-          },
-          grid: {
-            display: false
           }
-        }
-      }
     }
   });
 
-  return instanciaGraficoEspecialidades;
+  return instanciaGrafico;
+}
+
+function extrairRotuloEValor(item, camposRotulo) {
+  let rotulo = '';
+  for (const campo of camposRotulo) {
+    if (item[campo]) {
+      rotulo = String(item[campo]);
+      break;
+    }
+  }
+  const valor = Number(
+    item.total_consultas ?? item.quantidade ?? item.total ?? item.qtd ?? 0
+  );
+  return { rotulo: rotulo || 'Sem informação', valor };
 }
 
 export async function iniciarPaginaRelatorios() {
   const usuario = await configurarCabecalhoUsuario();
   if (!usuario) return;
 
-  const [resumo, especialidades] = await Promise.all([
+  const [resumo, especialidades, medicos, statusLista] = await Promise.all([
     obterResumoDashboard(),
-    obterConsultasPorEspecialidade()
+    obterConsultasPorEspecialidade(),
+    obterConsultasPorMedico(),
+    obterConsultasPorStatus()
   ]);
 
   preencherCardsResumo(resumo);
 
+  const tituloEl = document.querySelector('#tituloGraficoAtivo');
   const legendaEl = document.querySelector('#legendaFonteGrafico');
+  const botoesOpcao = document.querySelectorAll('#barraOpcoesRelatorio button');
 
-  if (especialidades.length > 0) {
-    const rotulos = especialidades.map(
-      (item) => item.especialidade || item.nome || 'Especialidade'
-    );
-    const valores = especialidades.map((item) =>
-      Number(item.total_consultas ?? item.quantidade ?? item.total ?? 0)
-    );
+  function mostrarOpcao(opcao) {
+    botoesOpcao.forEach((btn) => {
+      btn.className =
+        btn.dataset.opcao === opcao ? 'btn-primario' : 'btn-secundario';
+    });
 
-    renderizarGrafico(
-      'graficoEspecialidades',
-      'bar',
-      rotulos,
-      valores,
-      'Total de Consultas'
-    );
+    if (opcao === 'medico') {
+      if (tituloEl) tituloEl.textContent = 'Consultas por Médico';
+      if (legendaEl) legendaEl.textContent = 'Fonte: vw_consultas_por_medico';
 
-    if (legendaEl) {
-      legendaEl.textContent = 'Dados da view vw_consultas_por_especialidade';
+      if (medicos.length > 0) {
+        const rotulos = medicos.map(
+          (m) => extrairRotuloEValor(m, ['medico', 'medico_nome', 'nome']).rotulo
+        );
+        const valores = medicos.map(
+          (m) => extrairRotuloEValor(m, ['medico', 'medico_nome', 'nome']).valor
+        );
+        renderizarGrafico('graficoRelatorio', 'bar', rotulos, valores, 'Consultas por Médico');
+      } else {
+        renderizarGrafico('graficoRelatorio', 'bar', ['Sem registros'], [0], 'Consultas por Médico');
+      }
+      return;
     }
-  } else {
-    renderizarGrafico(
-      'graficoEspecialidades',
-      'bar',
-      ['Clínica Geral', 'Cardiologia', 'Pediatria'],
-      [0, 0, 0],
-      'Total de Consultas'
-    );
 
-    if (legendaEl) {
-      legendaEl.textContent = 'Nenhuma consulta registrada por especialidade ainda';
+    if (opcao === 'status') {
+      if (tituloEl) tituloEl.textContent = 'Consultas por Situação';
+      if (legendaEl) legendaEl.textContent = 'Fonte: vw_consultas_por_status';
+
+      if (statusLista.length > 0) {
+        const rotulos = statusLista.map(
+          (s) => extrairRotuloEValor(s, ['status', 'situacao', 'nome']).rotulo
+        );
+        const valores = statusLista.map(
+          (s) => extrairRotuloEValor(s, ['status', 'situacao', 'nome']).valor
+        );
+        renderizarGrafico('graficoRelatorio', 'doughnut', rotulos, valores, 'Consultas por Situação');
+      } else {
+        renderizarGrafico(
+          'graficoRelatorio',
+          'doughnut',
+          ['Agendada', 'Realizada', 'Cancelada'],
+          [0, 0, 0],
+          'Consultas por Situação'
+        );
+      }
+      return;
+    }
+
+    // Padrão: por especialidade
+    if (tituloEl) tituloEl.textContent = 'Consultas por Especialidade';
+    if (legendaEl) legendaEl.textContent = 'Fonte: vw_consultas_por_especialidade';
+
+    if (especialidades.length > 0) {
+      const rotulos = especialidades.map(
+        (e) => extrairRotuloEValor(e, ['especialidade', 'nome']).rotulo
+      );
+      const valores = especialidades.map(
+        (e) => extrairRotuloEValor(e, ['especialidade', 'nome']).valor
+      );
+      renderizarGrafico(
+        'graficoRelatorio',
+        'bar',
+        rotulos,
+        valores,
+        'Consultas por Especialidade'
+      );
+    } else {
+      renderizarGrafico(
+        'graficoRelatorio',
+        'bar',
+        ['Clínica Geral', 'Cardiologia', 'Pediatria'],
+        [0, 0, 0],
+        'Consultas por Especialidade'
+      );
     }
   }
+
+  botoesOpcao.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      mostrarOpcao(btn.dataset.opcao || 'especialidade');
+    });
+  });
+
+  mostrarOpcao('especialidade');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
