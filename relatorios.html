@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/responsivo.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d9488'/%3E%3Cpath fill='%23ffffff' d='M27 16h10v11h11v10H37v11H27V37H16V27h11z'/%3E%3C/svg%3E">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
@@ -20,8 +21,14 @@
         <div class="logo-texto"><strong>Clínica Fácil</strong><span>Saúde e Bem-estar</span></div>
       </a>
       <div class="usuario">
-        <div class="usuario-info"><i class="fa-solid fa-circle-user"></i><div><strong>Olá, Usuário</strong><span>Administrador</span></div></div>
-        <a href="login.html" class="btn-sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <div class="usuario-info">
+          <i class="fa-solid fa-circle-user"></i>
+          <div>
+            <strong id="nomeUsuario">Carregando...</strong>
+            <span id="perfilUsuario"></span>
+          </div>
+        </div>
+        <a href="#" id="btnSair" class="btn-sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
       </div>
     </div>
   </header>
@@ -39,38 +46,31 @@
     <section class="dashboard-cards">
       <div class="card-resumo">
         <div class="icone-resumo azul"><i class="fa-solid fa-users"></i></div>
-        <div><h3>—</h3><p>Total de Pacientes</p></div>
+        <div><h3 id="totalPacientes">—</h3><p>Total de Pacientes</p></div>
       </div>
       <div class="card-resumo">
         <div class="icone-resumo verde"><i class="fa-solid fa-user-doctor"></i></div>
-        <div><h3>—</h3><p>Total de Médicos</p></div>
+        <div><h3 id="totalMedicos">—</h3><p>Total de Médicos</p></div>
       </div>
       <div class="card-resumo">
         <div class="icone-resumo vermelho"><i class="fa-solid fa-calendar-check"></i></div>
-        <div><h3>—</h3><p>Consultas Realizadas</p></div>
+        <div><h3 id="consultasRealizadas">—</h3><p>Consultas Realizadas</p></div>
       </div>
     </section>
 
     <!-- Gráfico de Barras (View vw_consultas_por_especialidade) -->
-    <div class="grafico-container">
-      <h3>Consultas por Especialidade</h3>
-      <div class="grafico-barras">
-        <div class="barra-grupo">
-          <div class="barra" style="height: 80%;"></div>
-          <span>Clínica Geral</span>
-        </div>
-        <div class="barra-grupo">
-          <div class="barra" style="height: 50%;"></div>
-          <span>Cardiologia</span>
-        </div>
-        <div class="barra-grupo">
-          <div class="barra" style="height: 30%;"></div>
-          <span>Pediatria</span>
-        </div>
+    <div class="grafico-container" style="background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 50px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+        <h3 style="margin: 0;">Consultas por Especialidade</h3>
+        <span id="legendaFonteGrafico" style="font-size: 12px; color: #64748b;">Atualizado em tempo real</span>
+      </div>
+      <div style="position: relative; height: 340px; width: 100%;">
+        <canvas id="graficoEspecialidades"></canvas>
       </div>
     </div>
 
   </main>
 
+  <script type="module" src="js/relatorios.js"></script>
 </body>
 </html>
