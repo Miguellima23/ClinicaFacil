@@ -10,67 +10,87 @@
   .sidebar .btn-primario { width: 100%; }
   .card-lateral { flex: 1; min-width: 150px; }
 
-  /* Ajustes do Dashboard e Menu */
-  .dashboard-cards { grid-template-columns: 1fr 1fr; margin-top: -30px; }
   .menu-grade-3 { grid-template-columns: 1fr 1fr; }
   .relatorios-grid { grid-template-columns: 1fr 1fr; }
 }
 
 /* Celulares (até 600px) */
 @media (max-width: 600px) {
+  /* Topo e Banner */
   .topo-flex { flex-direction: column; gap: 15px; text-align: center; }
-  .usuario { width: 100%; justify-content: space-between; }
-
+  .usuario { width: 100%; justify-content: space-between; margin-left: 0; }
   .banner { padding: 40px 0; text-align: center; }
   .banner .container { flex-direction: column; }
   .linha-decorativa { margin: 0 auto; }
   .banner-imagem i { display: none; }
 
+  /* Index */
   .indicadores { grid-template-columns: 1fr; margin-top: -20px; }
   .menu-grade { grid-template-columns: 1fr; }
   .bloco-menu { padding: 15px; }
 
+  /* Páginas Internas */
   .pagina-header { padding: 30px 0; text-align: center; }
   .pagina-header h1 { justify-content: center; }
   
-  /* Dashboard no Celular */
-  .dashboard-cards { grid-template-columns: 1fr; margin-top: -20px; }
-  
-  /* Layout no Celular */
   .sidebar { flex-direction: column; }
-  .filtro-rapido { display: none; /* Esconde o filtro lateral no celular para não poluir */ }
+  .filtro-rapido { display: none; } /* Esconde o filtro lateral no celular */
 
-  .barra-pesquisa, .barra-filtros { flex-direction: column; }
+  .barra-pesquisa { flex-direction: column; }
   .barra-pesquisa button { padding: 12px; }
 
-  /* Tabela no Celular */
   .tabela th, .tabela td { padding: 10px; font-size: 0.85rem; }
   .info-usuario { flex-direction: column; align-items: flex-start; gap: 5px; }
-  .avatar { display: none; /* Esconde o avatar no celular para caber a tabela */ }
+  .avatar { display: none; }
   .acoes-tabela { flex-direction: column; gap: 5px; }
-
-  /* Paginação */
   .paginacao { flex-direction: column; gap: 15px; text-align: center; }
 
-  /* Gráficos e outros */
   .menu-grade-3 { grid-template-columns: 1fr; }
   .relatorios-grid { grid-template-columns: 1fr; }
   .grafico-barras { height: 150px; }
   .barra { width: 30px; }
 
-  /* Página de Consultas */
-  .card-consulta {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 15px;
-    background: #f8fafc;
-    border-radius: 8px;
-    margin-bottom: 10px;
-  }
+  /* Consultas */
+  .card-consulta { flex-direction: column; align-items: flex-start; gap: 10px; padding: 15px; background: #f8fafc; border-radius: 8px; margin-bottom: 10px; }
   .consulta-horario { flex-direction: row; gap: 10px; width: 100%; padding: 5px 10px; }
   .consulta-horario strong { font-size: 1rem; }
   .consulta-status { text-align: left; width: 100%; margin-top: 5px; }
-  .calendario-grid span { padding: 6px; font-size: 0.85rem; }
-  .calendario-dias-semana span { font-size: 0.75rem; }
+
+  /* ===== CORREÇÃO ESPECÍFICA DA TELA DE RELATÓRIOS ===== */
+  
+  /* 1. Cabeçalho mais compacto */
+  .pagina-header h1 { font-size: 1.5rem; }
+  .pagina-header p { font-size: 0.9rem; }
+
+  /* 2. Cards de Resumo (empilhados um embaixo do outro) */
+  .dashboard-cards {
+    grid-template-columns: 1fr; /* Força 1 coluna */
+    gap: 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  .card-resumo {
+    padding: 15px;
+    width: 100%;
+  }
+
+  /* 3. Botões de Filtro (lado a lado, com rolagem lateral) */
+  .filtros-relatorio {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto; /* Permite rolar pro lado */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .filtros-relatorio button {
+    white-space: nowrap; /* Impede o texto de quebrar em 2 linhas */
+  }
+
+  /* 4. Gráfico com altura menor */
+  .grafico-container {
+    height: 300px;
+    padding: 10px;
+  }
 }
